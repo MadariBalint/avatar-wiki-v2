@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import MarkdownRenderer from "@/components/MarkdownRenderer";
 import {
   getArticleMarkdown,
   getArticleSlugs,
@@ -48,10 +49,12 @@ export default async function ArticlePage({ params }: Props) {
 
   return (
     <div className="flex min-h-screen flex-col md:mx-auto md:block md:max-w-3xl md:px-3 lg:max-w-5xl">
-      <h1 className="mt-3 mb-8 hidden font-papyrus text-4xl md:mt-5 md:flex">
+      <h1 className="font-papyrus mt-3 mb-8 hidden text-4xl md:mt-5 md:flex">
         {getEntryTitle(entry)}
       </h1>
-      <pre className="px-10 whitespace-pre-wrap md:px-0">{markdown}</pre>
+      <div className="px-10 md:px-0 md:pt-1">
+        <MarkdownRenderer content={markdown} />
+      </div>
     </div>
   );
 }
