@@ -83,3 +83,14 @@ Old site for reference: `~/Documents/avatar-wiki` · live at https://avatar-wiki
 - [ ] 👤 Decide whether you want an admin editor, uploads or accounts. If not, stop here.
 - [ ] 👤 Create a free Supabase project
 - [ ] 🤖 7.x Supabase local dev via Docker (`supabase start`), schema, migration script and admin pages (prompts written when we get there)
+
+## Content fixes (later)
+
+Found by `npm run check:content` in Phase 2. Not urgent: the site handles all of these. Fix them yourself, or ask Claude (🤖). Run `npm run check:content` again afterwards to see what's left.
+
+- [ ] `firstSeen: "pandorapedia"` in flora `pitcher` and `yovo` matches no franchise entry. Add a Pandorapedia franchise entry, or point it to an existing one.
+- [ ] `firstSeen: "jsatg"` in rda `mbs-22a` matches nothing. Probably a typo for `jcatg`.
+- [ ] `residentIds: "avatar"` in locations `hells-gate`, `avatar-compound` and `old-school-house` points to the 2009 movie, not to avatars. Use a value like `"human"` for "avatars in general".
+- [ ] Wiki link typos in articles: `[[Neteyam's]]` (avatar-faa), `[[Avatar: The Way of Water and]]` (kiri), `[[Na’vi]]` with a curly apostrophe (kinglor), and `[[Avatar]]` (the movie's title is "Avatar (2009)", so it never matches). The full list of unresolved links is in the report.
+- [ ] 11 entries have no image: characters `sylwanin`, `ninat`, `eywa`, `mutxuk`, `paz-socorro`, `kamun`, `oma`, `popiti`, `tuvat`, `bob`, and rda `iv`.
+- [ ] (Optional) Rename legacy keys: fauna `direhorse` `skinColors` → `skinColor`, fauna `toruk` `legnth` → `length` and `eyeColor` → `eyeColors`, and the bare years in `moat`'s `homeHistory` periods → `{ "year": … }`.
