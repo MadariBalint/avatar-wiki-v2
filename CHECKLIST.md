@@ -50,11 +50,11 @@ Old site for reference: `~/Documents/avatar-wiki` · live at https://avatar-wiki
 
 ## Phase 4: Home, categories, header and search
 
-- [ ] 🤖 4.1 Header, mobile menu (with body-scroll lock) and scroll-to-top button
-- [ ] 🤖 4.2 Build-time search index and the autocomplete search box
-- [ ] 🤖 4.3 Category pages under `/category/[name]` (all 10 categories, A–Z grouping)
-- [ ] 🤖 4.4 Home page: explore section, franchise sections, daily featured entries, about
-- [ ] 🤖 4.5 Page transitions with Motion
+- [x] 🤖 4.1 Header, mobile menu (with body-scroll lock) and scroll-to-top button
+- [x] 🤖 4.2 Build-time search index and the autocomplete search box
+- [x] 🤖 4.3 Category pages under `/category/[name]` (all 10 categories, A–Z grouping)
+- [x] 🤖 4.4 Home page: explore section, franchise sections, daily featured entries, about
+- [x] 🤖 4.5 Page transitions with Motion
 - [ ] 👤 Check the preview on desktop **and** phone: menu, search, every category page
 - [ ] 👤 Merge the Phase 4 PR
 
