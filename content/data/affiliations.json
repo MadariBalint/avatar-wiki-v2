@@ -1,0 +1,46 @@
+[
+  {
+    "id": "us-marine-corp",
+    "name": "U.S. Marine Corporation"
+  },
+  {
+    "id": "rda",
+    "name": "RDA"
+  },
+  {
+    "id": "sciops",
+    "name": "SciOps"
+  },
+  {
+    "id": "secops",
+    "name": "SecOps"
+  },
+  {
+    "id": "omatikaya",
+    "name": "Omatikaya Clan"
+  },
+  {
+    "id": "resistance",
+    "name": "The Resistance"
+  },
+  {
+    "id": "metkayina",
+    "name": "Metkayina clan"
+  },
+  {
+    "id": "sully-family",
+    "name": "Sully Family"
+  },
+  {
+    "id": "prf",
+    "name": "Pandoran Research Foundation"
+  },
+  {
+    "id": "mangkwan",
+    "name": "Mangkwan Clan"
+  },
+  {
+    "id": "cetops",
+    "name": "Cet-Ops"
+  }
+]

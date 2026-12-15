@@ -1,0 +1,225 @@
+[
+  {
+    "id": "earth",
+    "name": "Earth",
+    "type": "planet",
+    "galaxy": "milky way",
+    "stars": ["sun"],
+    "moons": ["moon"],
+    "diameter": 12756,
+    "mass": 1.0,
+    "gravity": 1.0,
+    "speciesIds": ["human", "tiger", "whale"],
+    "hasPage": true
+  },
+  {
+    "id": "polyphemus",
+    "name": "Polyphemus",
+    "type": "planet",
+    "galaxy": "milky way",
+    "stars": ["alpha centauri a"],
+    "moons": [
+      "pandora",
+      "cassandra",
+      "hades",
+      "dante",
+      "chaos",
+      "9 other unnamed moons"
+    ],
+    "diameter": 123900,
+    "hasPage": true
+  },
+  {
+    "id": "pandora",
+    "name": "Pandora",
+    "type": "planet",
+    "galaxy": "milky way",
+    "stars": ["alpha centauri a"],
+    "diameter": 11447,
+    "mass": 0.72,
+    "gravity": 0.8,
+    "speciesIds": ["human", "avatar", "navi"],
+    "hasPage": true
+  },
+  {
+    "id": "ash-village",
+    "name": "Ash Village",
+    "type": "location",
+    "location": "pandora",
+    "affiliation": "navi",
+    "residentIds": ["mangkwan"],
+    "firstSeen": "avatar-faa",
+    "lastSeen": "avatar-faa",
+    "hasPage": true
+  },
+  {
+    "id": "awatlu",
+    "name": "Awa'atlu",
+    "type": "location",
+    "location": "pandora",
+    "residentIds": ["metkayina"],
+    "firstSeen": "avatar-twow",
+    "lastSeen": "avatar-faa",
+    "hasPage": true
+  },
+  {
+    "id": "bridgehead",
+    "name": "Bridgehead",
+    "type": "location",
+    "location": "pandora",
+    "residentIds": ["rda"],
+    "area": { "city-core-dia": 6, "kill-zone-dia": 10, "kill-zone-width": 2 },
+    "access": ["3 land gates", "2 sea gates", "1 river gate"],
+    "firstSeen": "avatar-twow",
+    "lastSeen": "avatar-faa",
+    "hasPage": true
+  },
+  {
+    "id": "cove-of-the-ancestors",
+    "name": "Cove of The Ancestors",
+    "type": "location",
+    "location": "pandora",
+    "residentIds": ["navi"],
+    "firstSeen": "avatar-twow",
+    "lastSeen": "avatar-faa",
+    "hasPage": true
+  },
+  {
+    "id": "eastern-sea",
+    "name": "Eastern Sea",
+    "type": "location",
+    "location": "pandora",
+    "hasPage": true
+  },
+  {
+    "id": "hallelujah",
+    "name": "Hallelujah Mountains",
+    "type": "location",
+    "location": "pandora",
+    "residentIds": ["ikran", "navi", "toruk"],
+    "firstSeen": "avatar",
+    "lastSeen": "avatar-twow",
+    "hasPage": true
+  },
+  {
+    "id": "hells-gate",
+    "name": "Hell's Gate",
+    "type": "location",
+    "location": "pandora",
+    "residentIds": ["rda", "avatar"],
+    "firstSeen": "avatar",
+    "lastSeen": "avatar-twow",
+    "hasPage": true
+  },
+  {
+    "id": "high-camp",
+    "name": "High Camp",
+    "type": "location",
+    "location": "pandora",
+    "residentIds": ["omatikaya", "ikran", "human"],
+    "firstSeen": "avatar-twow",
+    "lastSeen": "avatar-faa",
+    "hasPage": true
+  },
+  {
+    "id": "omatikaya-hometree",
+    "name": "Omatikaya Hometree",
+    "type": "location",
+    "location": "pandora",
+    "residentIds": ["omatikaya", "ikran"],
+    "firstSeen": "avatar",
+    "lastSeen": "avatar",
+    "hasPage": true
+  },
+  {
+    "id": "omatikaya-village",
+    "name": "Omatikaya Village",
+    "type": "location",
+    "location": "pandora",
+    "residentIds": ["omatikaya"],
+    "firstSeen": "comic-next-shadow",
+    "lastSeen": "avatar-twow",
+    "hasPage": true
+  },
+  {
+    "id": "site-26",
+    "name": "Site 26",
+    "location": "pandora",
+    "type": "location",
+    "residentIds": ["human"],
+    "firstSeen": "avatar",
+    "lastSeen": "avatar-twow",
+    "hasPage": true
+  },
+  {
+    "id": "spirit-tree",
+    "name": "Spirit Tree",
+    "type": "location",
+    "location": "pandora",
+    "residentIds": ["navi"],
+    "firstSeen": "avatar-twow",
+    "hasPage": true
+  },
+  {
+    "id": "three-brothers",
+    "name": "Three Brothers",
+    "type": "location",
+    "location": "pandora",
+    "residentIds": ["navi"],
+    "firstSeen": "avatar-twow",
+    "lastSeen": "avatar-faa",
+    "hasPage": true
+  },
+  {
+    "id": "tree-of-souls",
+    "name": "Tree of Souls",
+    "type": "location",
+    "location": "pandora",
+    "residentIds": ["navi"],
+    "firstSeen": "avatar",
+    "lastSeen": "avatar",
+    "hasPage": true
+  },
+  {
+    "id": "tree-of-voices",
+    "name": "Tree of Voices",
+    "type": "location",
+    "location": "pandora",
+    "residentIds": ["navi"],
+    "firstSeen": "avatar",
+    "lastSeen": "avatar",
+    "hasPage": true
+  },
+  {
+    "id": "avatar-compound",
+    "name": "Avatar Compound",
+    "type": "location",
+    "hasPage": false,
+    "location": "pandora",
+    "residentIds": ["avatar"]
+  },
+  {
+    "id": "old-school-house",
+    "name": "Old School House",
+    "type": "location",
+    "hasPage": false,
+    "location": "pandora",
+    "residentIds": ["avatar", "navi"]
+  },
+  {
+    "id": "western-frontier",
+    "name": "Western Frontier",
+    "type": "location",
+    "hasPage": false,
+    "location": "pandora",
+    "residentIds": ["navi", "buoyfish", "hexapede"]
+  },
+  {
+    "id": "kinglor-forest",
+    "name": "Kinglor Forest",
+    "type": "location",
+    "hasPage": false,
+    "location": "pandora",
+    "residentIds": ["navi", "kinglor", "hammerhead"]
+  }
+]
