@@ -1,4 +1,7 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
+
+import { getPublicImageSize } from "@/lib/image-size";
 
 /** The outer frame shared by all info boxes: title, image, then sections. */
 export function InfoBox({
@@ -14,15 +17,22 @@ export function InfoBox({
   className?: string;
   children: ReactNode;
 }) {
+  const { width, height } = getPublicImageSize(imageSrc);
   return (
     <aside className={`flex ${className} flex-col items-center text-sm`}>
       <div className="mt-2 mb-1 flex w-full justify-center rounded-2xl border border-sky-600 bg-sky-800/40 p-2 text-xl">
         <h2>{title}</h2>
       </div>
       <div>
-        {/* Plain <img> for now; Phase 5 switches to next/image. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="rounded-2xl" src={imageSrc} alt={imageAlt} />
+        <Image
+          className="h-auto max-w-full rounded-2xl"
+          src={imageSrc}
+          alt={imageAlt}
+          width={width}
+          height={height}
+          sizes="320px"
+          priority
+        />
       </div>
       <div className="mt-1 w-full divide-y-2 divide-solid divide-sky-400 rounded-2xl border-2 border-sky-400 p-2">
         {children}

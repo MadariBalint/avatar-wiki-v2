@@ -11,7 +11,7 @@ export default function InternalLink({
 }) {
   return (
     <Link
-      className="text-sky-600 no-underline hover:underline"
+      className="text-sky-950 underline hover:no-underline"
       href={`/${href}`}
     >
       {children}

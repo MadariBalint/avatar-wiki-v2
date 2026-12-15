@@ -1,10 +1,12 @@
 "use client";
 
 import { MenuIcon, Search, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
+import logo from "@/assets/logo.webp";
 import type { SearchRecord } from "@/lib/search";
 import useLockBodyScroll from "@/lib/useLockBodyScroll";
 
@@ -48,9 +50,10 @@ export default function Header({
         <div className="flex h-32 w-full flex-row items-center justify-between bg-sky-100 md:h-24 lg:h-20">
           <div className="h-full max-w-[50%] md:max-w-[30%]">
             <Link href="/" className="block h-full">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/logo.webp"
+              <Image
+                src={logo}
+                priority
+                sizes="(min-width: 768px) 30vw, 50vw"
                 alt="Avatar Wiki home"
                 className="h-full max-h-full w-auto object-contain drop-shadow-[0_-3px_3px_rgba(0,0,0,0.35)] md:ml-3 lg:ml-10"
               />

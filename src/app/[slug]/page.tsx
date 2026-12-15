@@ -52,7 +52,7 @@ export default async function ArticlePage({ params }: Props) {
   if (!entry || markdown === null) notFound();
 
   return (
-    <div className="flex min-h-screen flex-col md:mx-auto md:block md:max-w-3xl md:px-3 lg:max-w-5xl">
+    <main className="flex min-h-screen flex-col md:mx-auto md:block md:max-w-3xl md:px-3 lg:max-w-5xl">
       <h1 className="font-papyrus mt-3 mb-8 hidden text-4xl md:mt-5 md:flex">
         {getEntryTitle(entry)}
       </h1>
@@ -62,6 +62,6 @@ export default async function ArticlePage({ params }: Props) {
       <div className="px-10 md:px-0 md:pt-1">
         <MarkdownRenderer content={markdown} />
       </div>
-    </div>
+    </main>
   );
 }

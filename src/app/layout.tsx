@@ -5,6 +5,7 @@ import ScrollToTop from "@/components/layout/ScrollToTop";
 import ScrollToTopButton from "@/components/layout/ScrollToTopButton";
 import MotionProvider from "@/components/MotionProvider";
 import { getSearchIndex } from "@/lib/category-data";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const papyrus = localFont({
@@ -14,8 +15,10 @@ const papyrus = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: "Avatar Wiki", template: "%s | Avatar Wiki" },
   description: "A fan wiki for James Cameron's Avatar universe.",
+  openGraph: { siteName: "Avatar Wiki", type: "website" },
 };
 
 export default function RootLayout({

@@ -203,7 +203,7 @@ export function renderSeen(id: string): ReactNode[] {
     return [
       <a
         key={id}
-        className="text-sky-600 hover:underline"
+        className="text-sky-950 underline hover:no-underline"
         href="https://www.avatar.com/pandorapedia"
       >
         Pandorapedia
