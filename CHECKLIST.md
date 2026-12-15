@@ -75,7 +75,7 @@ Old site for reference: `~/Documents/avatar-wiki` · live at https://avatar-wiki
 - [ ] 👤 In the **existing** avatar-wiki Vercel project: Settings → Git → disconnect `avatar-wiki`, connect `avatar-wiki-v2` (Claude walks you through this live)
 - [ ] 👤 Check that https://avatar-wiki.vercel.app now serves v2
 - [ ] 👤 Delete the temporary Vercel project
-- [ ] 🤖 6.1 Archive note in the old repo README pointing to v2
+- [x] 🤖 6.1 Archive note in the old repo README pointing to v2 (PR: MadariBalint/avatar-wiki#1)
 - [ ] 👤 (Optional) Protect `main` on GitHub so changes land only through PRs
 
 ## Phase 7: Later, only if needed
