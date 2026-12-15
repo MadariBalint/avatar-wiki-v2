@@ -60,11 +60,11 @@ Old site for reference: `~/Documents/avatar-wiki` · live at https://avatar-wiki
 
 ## Phase 5: Polish
 
-- [ ] 🤖 5.1 Redirects from the old `/category:x` URLs to `/category/x`
-- [ ] 🤖 5.2 Switch images to `next/image` with proper sizes
-- [ ] 🤖 5.3 Sitemap, robots.txt, Open Graph images per article
-- [ ] 🤖 5.4 Lighthouse and accessibility pass, then fix the findings
-- [ ] 🤖 5.5 Rewrite the README for v2
+- [x] 🤖 5.1 Redirects from the old `/category:x` URLs to `/category/x`
+- [x] 🤖 5.2 Switch images to `next/image` with proper sizes
+- [x] 🤖 5.3 Sitemap, robots.txt, Open Graph images per article
+- [x] 🤖 5.4 Lighthouse and accessibility pass, then fix the findings
+- [x] 🤖 5.5 Rewrite the README for v2
 - [ ] 👤 Run Lighthouse on the preview yourself (Chrome DevTools → Lighthouse), share anything that looks off
 - [ ] 👤 Merge the Phase 5 PR
 
