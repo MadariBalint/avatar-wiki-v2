@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import avatarFaaLogo from "@/assets/icons/avatar-faa-logo.webp";
@@ -48,13 +49,11 @@ export default function Explore() {
             className="transition-all duration-250 hover:scale-115"
           >
             <div className="relative">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 className="rounded-full"
-                src={item.icon.src}
-                width={item.icon.width}
-                height={item.icon.height}
+                src={item.icon}
                 alt=""
+                sizes="(min-width: 1024px) 96px, 15vw"
               />
             </div>
           </Link>

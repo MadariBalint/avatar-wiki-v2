@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { getEntriesByType, getArticleSlugs } from "@/lib/content";
@@ -29,12 +30,12 @@ export default function FeaturedCharacters() {
               className="block transition-all duration-150 hover:scale-105"
             >
               <div className="relative m-3 h-40 w-32 shadow-lg shadow-black lg:h-60 lg:w-56">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  className="h-full w-full object-cover"
+                <Image
+                  className="object-cover"
                   src={`/images/characters/${character.id}-face.webp`}
                   alt={character.name}
-                  loading="lazy"
+                  fill
+                  sizes="(min-width: 1024px) 224px, 128px"
                 />
                 <div className="absolute bottom-0 flex w-full items-center justify-center bg-black/50 text-white">
                   <span className="font-papyrus">{character.name}</span>

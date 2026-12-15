@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import Image from "next/image";
 import Link from "next/link";
 
 import { motionState } from "@/lib/motion";
@@ -27,12 +28,15 @@ function CategoryBox({ item }: { item: CategoryViewItem }) {
     <div className="flex flex-col items-center transition-all duration-250 hover:scale-110">
       <div className="h-54 w-48">
         {item.imageSrc && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            className="h-full w-full object-contain"
-            src={item.imageSrc}
-            alt={`${item.label} photo`}
-          />
+          <div className="relative h-full w-full">
+            <Image
+              className="object-contain"
+              src={item.imageSrc}
+              alt={`${item.label} photo`}
+              fill
+              sizes="192px"
+            />
+          </div>
         )}
       </div>
       {item.label}

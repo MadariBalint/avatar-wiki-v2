@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { CATEGORIES, type CategorySlug } from "@/lib/categories";
@@ -30,12 +31,12 @@ export default function CategoryPage({ slug }: { slug: CategorySlug }) {
                   <div>
                     {item.imageSrc && (
                       <Link href={`/${item.id}`} tabIndex={-1} aria-hidden>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
+                        <Image
                           className="col-start-1 h-12 w-12 object-contain transition-all duration-250 hover:scale-105"
                           src={item.imageSrc}
                           alt=""
-                          loading="lazy"
+                          width={48}
+                          height={48}
                         />
                       </Link>
                     )}
