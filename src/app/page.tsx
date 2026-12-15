@@ -9,6 +9,7 @@ export const revalidate = 86400;
 export default function Home() {
   return (
     <main>
+      <h1 className="sr-only">Avatar Wiki</h1>
       <About />
       <Explore />
       <Franchise />
