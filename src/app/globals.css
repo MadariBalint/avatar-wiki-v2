@@ -3,7 +3,7 @@
 @plugin "@tailwindcss/typography";
 
 @theme inline {
-  --font-papyrus: var(--font-papyrus), serif;
+  --font-papyrus: var(--font-papyrus-face), serif;
 }
 
 html,

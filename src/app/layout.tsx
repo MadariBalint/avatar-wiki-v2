@@ -4,7 +4,7 @@ import "./globals.css";
 
 const papyrus = localFont({
   src: "../../public/fonts/papyrus.woff2",
-  variable: "--font-papyrus",
+  variable: "--font-papyrus-face",
   display: "swap",
 });
 
