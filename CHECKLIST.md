@@ -36,8 +36,8 @@ Old site for reference: `~/Documents/avatar-wiki` · live at https://avatar-wiki
 - [x] 🤖 2.3 Write `lib/content.ts`, which loads, validates and merges the data and reads articles by slug
 - [x] 🤖 2.4 Write the `[[Wiki Link]]` resolver as a remark plugin
 - [x] 🤖 2.5 Add a `check:content` script that reports broken ids, missing images and broken `[[links]]`
-- [ ] 👤 Look at the `check:content` report and decide what to fix in the content (e.g. the typo'd links)
-- [ ] 👤 Merge the Phase 2 PR
+- [x] 👤 Look at the `check:content` report and decide what to fix in the content (e.g. the typo'd links)
+- [x] 👤 Merge the Phase 2 PR
 
 ## Phase 3: Article pages
 
@@ -45,8 +45,8 @@ Old site for reference: `~/Documents/avatar-wiki` · live at https://avatar-wiki
 - [x] 🤖 3.2 Static `[slug]` route with `generateStaticParams` and `generateMetadata`
 - [x] 🤖 3.3 Markdown renderer (react-markdown + remark-gfm + wiki links, internal vs external links)
 - [x] 🤖 3.4 Port the info boxes as typed components: Character, Fauna, Flora, Location, RDA, Franchise
-- [ ] 👤 On the preview, compare 5–10 articles with the live site (e.g. jake-sully, ikran, amp, pandora, avatar-twow)
-- [ ] 👤 Merge the Phase 3 PR
+- [x] 👤 On the preview, compare 5–10 articles with the live site (e.g. jake-sully, ikran, amp, pandora, avatar-twow)
+- [x] 👤 Merge the Phase 3 PR
 
 ## Phase 4: Home, categories, header and search
 
