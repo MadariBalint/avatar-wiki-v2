@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import Header from "@/components/layout/Header";
+import ScrollToTop from "@/components/layout/ScrollToTop";
+import ScrollToTopButton from "@/components/layout/ScrollToTopButton";
+import MotionProvider from "@/components/MotionProvider";
+import { getSearchIndex } from "@/lib/category-data";
 import "./globals.css";
 
 const papyrus = localFont({
@@ -19,8 +24,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={papyrus.variable}>
       <body className="min-h-dvh">
-        {/* Header placeholder: the real header comes in Phase 4. */}
-        {children}
+        <MotionProvider>
+          <Header searchIndex={getSearchIndex()} />
+          <ScrollToTop />
+          <ScrollToTopButton />
+          {children}
+        </MotionProvider>
       </body>
     </html>
   );
