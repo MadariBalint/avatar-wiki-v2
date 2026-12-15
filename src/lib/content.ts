@@ -103,7 +103,9 @@ function getStore(): ContentStore {
   ) as ContentStore["byType"];
 
   // Same merge order as the old App.jsx.
-  const entries: WikiEntry[] = ARTICLE_TYPES.flatMap<WikiEntry>((type) => byType[type]);
+  const entries: WikiEntry[] = ARTICLE_TYPES.flatMap<WikiEntry>(
+    (type) => byType[type]
+  );
 
   const byId = new Map<string, WikiEntry>();
   const duplicates: string[] = [];
