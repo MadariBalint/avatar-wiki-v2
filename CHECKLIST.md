@@ -25,9 +25,9 @@ Old site for reference: `~/Documents/avatar-wiki` · live at https://avatar-wiki
 - [x] 🤖 1.1 Scaffold Next.js + TypeScript + Tailwind + ESLint (App Router, `src/` dir)
 - [x] 🤖 1.2 Add Prettier and the Tailwind Prettier plugin, plus `lint`, `format` and `typecheck` scripts
 - [x] 🤖 1.3 Add a GitHub Actions check that runs lint, typecheck and build on every PR
-- [ ] 👤 Create a **new, temporary** Vercel project from `avatar-wiki-v2` (Add New → Project → Import). Production branch: `main`. Don't touch the existing avatar-wiki project.
-- [ ] 👤 Open the PR's Vercel preview link and check that the starter page loads
-- [ ] 👤 Merge the Phase 1 PR
+- [x] 👤 Create a **new, temporary** Vercel project from `avatar-wiki-v2` (Add New → Project → Import). Production branch: `main`. Don't touch the existing avatar-wiki project.
+- [x] 👤 Open the PR's Vercel preview link and check that the starter page loads
+- [x] 👤 Merge the Phase 1 PR
 
 ## Phase 2: Content layer
 
