@@ -41,10 +41,10 @@ Old site for reference: `~/Documents/avatar-wiki` · live at https://avatar-wiki
 
 ## Phase 3: Article pages
 
-- [ ] 🤖 3.1 Root layout: Papyrus font, base colors, header placeholder, `not-found.tsx`
-- [ ] 🤖 3.2 Static `[slug]` route with `generateStaticParams` and `generateMetadata`
-- [ ] 🤖 3.3 Markdown renderer (react-markdown + remark-gfm + wiki links, internal vs external links)
-- [ ] 🤖 3.4 Port the info boxes as typed components: Character, Fauna, Flora, Location, RDA, Franchise
+- [x] 🤖 3.1 Root layout: Papyrus font, base colors, header placeholder, `not-found.tsx`
+- [x] 🤖 3.2 Static `[slug]` route with `generateStaticParams` and `generateMetadata`
+- [x] 🤖 3.3 Markdown renderer (react-markdown + remark-gfm + wiki links, internal vs external links)
+- [x] 🤖 3.4 Port the info boxes as typed components: Character, Fauna, Flora, Location, RDA, Franchise
 - [ ] 👤 On the preview, compare 5–10 articles with the live site (e.g. jake-sully, ikran, amp, pandora, avatar-twow)
 - [ ] 👤 Merge the Phase 3 PR
 
