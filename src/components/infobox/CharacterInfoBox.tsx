@@ -44,7 +44,7 @@ export default function CharacterInfoBox({
           <InfoBoxRow label="Age">
             {data.age === "See list of ages" ? (
               <a
-                className="text-sky-600 no-underline hover:underline"
+                className="text-sky-950 underline hover:no-underline"
                 href="#age"
               >
                 {data.age}

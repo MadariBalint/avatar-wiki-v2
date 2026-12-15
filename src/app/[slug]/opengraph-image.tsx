@@ -84,7 +84,6 @@ export default async function Image({
         </div>
       </div>
       {picture && (
-         
         <img
           src={picture.url}
           width={picture.width}

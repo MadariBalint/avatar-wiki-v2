@@ -30,7 +30,7 @@ export function InfoBox({
           alt={imageAlt}
           width={width}
           height={height}
-          sizes="(min-width: 1024px) 320px, 100vw"
+          sizes="320px"
           priority
         />
       </div>

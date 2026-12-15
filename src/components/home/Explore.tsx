@@ -53,7 +53,7 @@ export default function Explore() {
                 className="rounded-full"
                 src={item.icon}
                 alt=""
-                sizes="(min-width: 1024px) 96px, 15vw"
+                sizes="(min-width: 1024px) 64px, 15vw"
               />
             </div>
           </Link>
