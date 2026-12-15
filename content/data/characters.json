@@ -1,0 +1,884 @@
+[
+  {
+    "id": "jake-sully",
+    "hasPage": true,
+    "name": "Jake Sully",
+    "fullName": "Jacob \"Jake\" Sully",
+    "aliases": [
+      { "alias": "Tsyeyk Suli", "note": "Na'vi name" },
+      { "alias": "Toruk Makto" },
+      { "alias": "Devil Dog", "note": "call sign" },
+      { "alias": "Jakesully", "note": "by the Omatikaya" },
+      { "alias": "Skxawng", "note": "by Neytiri and Norm" }
+    ],
+    "born": { "human": "2126-08-24", "avatar": "2154-05-20" },
+    "died": { "human": "2154-08-24" },
+    "age": "See list of ages",
+    "status": "Alive",
+    "homeHistory": [
+      {
+        "locationId": "earth",
+        "period": { "to": { "year": 2148 } }
+      },
+      { "locationId": "hells-gate", "date": { "month": "May", "year": 2154 } },
+      {
+        "locationId": "site-26",
+        "period": {
+          "from": { "modifier": "late", "month": "May" },
+          "to": { "modifier": "late", "month": "August", "year": 2154 }
+        }
+      },
+      {
+        "locationId": "omatikaya-village",
+        "period": {
+          "from": { "modifier": "late", "month": "August", "year": 2154 },
+          "to": { "year": 2168 }
+        }
+      },
+      {
+        "locationId": "high-camp",
+        "period": { "from": { "year": 2168 }, "to": { "year": 2169 } }
+      },
+      {
+        "locationId": "awatlu",
+        "period": { "from": { "year": 2169 } }
+      }
+    ],
+    "speciesIds": ["human", "avatar"],
+    "gender": "Male",
+    "height": { "actor": "5' 9\"", "avatar": "8' 11\"" },
+    "skinColor": { "human": "white", "avatar": "blue" },
+    "hairColor": { "human": "brown", "avatar": "black" },
+    "eyeColor": { "human": "blue", "avatar": "yellow" },
+    "siblingIds": [{ "id": "tom-sully", "relation": "twin brother" }],
+    "mateId": "neytiri",
+    "childrenIds": [
+      { "id": "neteyam", "relation": "son", "order": "older" },
+      { "id": "kiri", "relation": "adopted daughter", "order": "older" },
+      { "id": "loak", "relation": "son", "order": "younger" },
+      { "id": "tuk", "relation": "daughter", "order": "younger" },
+      { "id": "spider", "relation": "adopted son", "order": "younger" }
+    ],
+    "extendedfamilyIds": [
+      { "id": "eytukan", "relation": "father-in-law" },
+      { "id": "moat", "relation": "mother-in-law" },
+      { "id": "sylwanin", "relation": "sister-in-law" }
+    ],
+    "occupations": [
+      { "occupation": "Marine", "note": "formerly" },
+      { "occupation": "Avatar driver", "note": "formerly" },
+      { "occupation": "Warrior" },
+      { "occupation": "Toruk Makto", "note": "2154; 2169" },
+      { "occupation": "Omatikaya olo'eyktan", "note": "2154-2169" },
+      { "occupation": "Leader of Na'vi insurgency", "note": "2168-2169" }
+    ],
+    "affiliations": [
+      { "id": "us-marine-corp", "status": "medically discharged" },
+      {
+        "id": "rda",
+        "status": "defected",
+        "departments": [
+          { "id": "sciops", "note": "avatar program" },
+          { "id": "secops", "note": "in collaboration with" }
+        ]
+      },
+      { "id": "omatikaya", "duration": "2154-2169" },
+      { "id": "resistance" },
+      { "id": "metkayina", "duration": "2169-" }
+    ],
+    "bondedWith": ["Bob"],
+    "portrayedBy": "Sam Worthington",
+    "firstSeen": "avatar",
+    "lastSeen": "avatar-faa"
+  },
+  {
+    "id": "tom-sully",
+    "hasPage": true,
+    "name": "Tom Sully",
+    "fullName": "Tom Sully",
+    "aliases": [
+      { "alias": "Tommy", "note": "by Jake" },
+      {
+        "alias": "Sully T.",
+        "note": "ISV Venture Star locker and AVTR backpack nametag"
+      }
+    ],
+    "born": { "human": "2126-08-24" },
+    "died": { "human": "2148" },
+    "age": "22",
+    "status": "Deceased",
+    "homeHistory": [{ "locationId": "earth" }],
+    "speciesIds": ["human"],
+    "gender": "Male",
+    "height": { "actor": "5' 9\"" },
+    "skinColor": { "human": "white" },
+    "hairColor": { "human": "brown" },
+    "eyeColor": { "human": "blue" },
+    "siblingIds": [{ "id": "jake-sully", "relation": "twin brother" }],
+    "extendedfamilyIds": [
+      { "id": "neytiri", "relation": "sister-in-law" },
+      { "id": "spider", "relation": "adopted nephew", "order": "older" },
+      { "id": "neteyam", "relation": "nephew", "order": "older" },
+      { "id": "kiri", "relation": "adopted niece", "order": "older" },
+      { "id": "loak", "relation": "nephew", "order": "younger" },
+      { "id": "tuk", "relation": "niece", "order": "younger" }
+    ],
+    "occupations": [
+      { "occupation": "Avatar driver", "note": "research scientist" }
+    ],
+    "affiliations": [
+      {
+        "id": "rda",
+        "departments": [{ "id": "sciops", "note": "avatar program" }]
+      }
+    ],
+    "portrayedBy": "Sam Worthington",
+    "firstSeen": "avatar",
+    "lastSeen": "comic-next-shadow"
+  },
+  {
+    "id": "neytiri",
+    "hasPage": true,
+    "name": "Neytiri",
+    "fullName": "Neytiri te Tskaha Mo'at'ite",
+    "aliases": [
+      { "alias": "Baby", "note": "by Jake" },
+      { "alias": "'ite", "note": "by Eytukan" },
+      { "alias": "Mom", "note": "by Lo'ak, Kiri and Tuktirey" },
+      { "alias": "Mother", "note": "by Neteyam, Kiri and Lo'ak" },
+      { "alias": "Mama", "note": "by Tuktirey" },
+      { "alias": "Stupid woman", "note": "by Ronal" },
+      { "alias": "Mrs. Sully", "note": "by Spider and Recom Quaritch" },
+      { "alias": "Sully's woman", "note": "by Recom Quaritch" }
+    ],
+    "born": { "navi": "2136" },
+    "age": "34",
+    "status": "Alive",
+    "homeHistory": [
+      {
+        "locationId": "omatikaya-hometree",
+        "period": { "from": { "year": 2136 }, "to": { "year": 2154 } }
+      },
+      {
+        "locationId": "omatikaya-village",
+        "period": {
+          "from": { "modifier": "late", "month": "August", "year": 2154 },
+          "to": { "year": 2168 }
+        }
+      },
+      {
+        "locationId": "high-camp",
+        "period": { "from": { "year": 2168 }, "to": { "year": 2169 } }
+      },
+      {
+        "locationId": "awatlu",
+        "period": { "from": { "year": 2169 } }
+      }
+    ],
+    "speciesIds": ["navi"],
+    "gender": "Female",
+    "height": { "navi": "8' 7\"" },
+    "skinColor": { "navi": "blue" },
+    "hairColor": { "navi": "black" },
+    "eyeColor": { "navi": "yellow" },
+    "parentsIds": [
+      { "id": "eytukan", "relation": "father" },
+      { "id": "moat", "relation": "mother" }
+    ],
+    "siblingIds": [
+      { "id": "sylwanin", "relation": "sister", "order": "older" }
+    ],
+    "mateId": "jake-sully",
+    "childrenIds": [
+      { "id": "neteyam", "relation": "son", "order": "older" },
+      { "id": "kiri", "relation": "adopted daughter", "order": "older" },
+      { "id": "loak", "relation": "son", "order": "younger" },
+      { "id": "tuk", "relation": "daughter", "order": "younger" },
+      { "id": "spider", "relation": "adopted son", "order": "younger" }
+    ],
+    "extendedfamilyIds": [
+      { "id": "tom-sully", "relation": "brother-in-law" },
+      { "id": "ninat", "relation": "cousin" }
+    ],
+    "occupations": [
+      { "occupation": "Tsakarem", "note": "2152 - 2154" },
+      { "occupation": "Warrior / Hunter" },
+      { "occupation": "Refugee", "note": "2169-" }
+    ],
+    "affiliations": [
+      { "id": "omatikaya", "duration": "2136-2169" },
+      { "id": "resistance" },
+      { "id": "metkayina", "duration": "2169-" }
+    ],
+    "bondedWith": ["Seze", "Sa'ata"],
+    "portrayedBy": "Zoe Saldaña",
+    "firstSeen": "avatar",
+    "lastSeen": "avatar-faa"
+  },
+  {
+    "id": "neteyam",
+    "hasPage": true,
+    "name": "Neteyam",
+    "fullName": "Neteyam te Suli Tsyeyk'itan",
+    "aliases": [
+      { "alias": "Son", "note": "by Jake, Neytiri and Tonowari" },
+      { "alias": "Pathfinder", "note": "callsign" },
+      { "alias": "Bro", "note": "by Lo'ak and Spider" },
+      { "alias": "Brother", "note": "by Jake and himself" },
+      { "alias": "Boy", "note": "by Jake and Recom Quartich" },
+      { "alias": "Big brother", "note": "by Aonung's friend" }
+    ],
+    "born": { "navi": "2155" },
+    "died": { "navi": "2170" },
+    "age": "15",
+    "status": "Deceased",
+    "homeHistory": [
+      {
+        "locationId": "omatikaya-village",
+        "period": { "from": { "year": 2155 }, "to": { "year": 2168 } }
+      },
+      {
+        "locationId": "high-camp",
+        "period": { "from": { "year": 2168 }, "to": { "year": 2169 } }
+      },
+      {
+        "locationId": "awatlu",
+        "period": { "from": { "year": 2169 } }
+      },
+      { "locationId": "cove-of-the-ancestors" }
+    ],
+    "speciesIds": ["navi"],
+    "gender": "Male",
+    "height": { "navi": "8' 2\"" },
+    "skinColor": { "navi": "blue" },
+    "hairColor": { "navi": "black" },
+    "eyeColor": { "navi": "yellow" },
+    "parentsIds": [
+      { "id": "jake-sully", "relation": "father" },
+      { "id": "neytiri", "relation": "mother" }
+    ],
+    "siblingIds": [
+      { "id": "spider", "relation": "adopted brother", "order": "younger" },
+      { "id": "kiri", "relation": "adopted sister", "order": "younger" },
+      { "id": "loak", "relation": "brother", "order": "younger" },
+      { "id": "tuk", "relation": "sister", "order": "younger" }
+    ],
+    "extendedfamilyIds": [
+      { "id": "eytukan", "relation": "maternal grandfather" },
+      { "id": "moat", "relation": "maternal grandmother" },
+      { "id": "sylwanin", "relation": "maternal aunt" },
+      { "id": "tom-sully", "relation": "paternal uncle" }
+    ],
+    "occupations": [
+      { "occupation": "Free-diver-in-training" },
+      { "occupation": "Warrior" },
+      { "occupation": "Refugee" }
+    ],
+    "affiliations": [
+      { "id": "omatikaya", "duration": "2155-2169" },
+      { "id": "metkayina", "duration": "2169-" }
+    ],
+    "portrayedBy": "Jamie Flatters",
+    "firstSeen": "comic-high-ground",
+    "lastSeen": "avatar-faa"
+  },
+  {
+    "id": "kiri",
+    "hasPage": true,
+    "name": "Kiri",
+    "fullName": "Kiri te Suli Kireysi'ite",
+    "aliases": [
+      { "alias": "Baby girl", "note": "by Jake" },
+      { "alias": "My sweet child", "note": "Neytiri" },
+      { "alias": "My beautiful daughter", "note": "by Grace Augustine" },
+      { "alias": "Freak", "note": "by Aonung" },
+      { "alias": "Buttercup", "note": "by Lyle Wainfleet" },
+      { "alias": "Half-breed", "note": "by Lyle Wainfleet" },
+      { "alias": "Child of Eywa", "note": "by Mo'at" },
+      { "alias": "Chosen One", "note": "by Ronal" }
+    ],
+    "born": { "navi": "2155" },
+    "age": "15",
+    "status": "Alive",
+    "homeHistory": [
+      {
+        "locationId": "omatikaya-village",
+        "period": { "from": { "year": 2155 }, "to": { "year": 2168 } }
+      },
+      {
+        "locationId": "high-camp",
+        "period": { "from": { "year": 2168 }, "to": { "year": 2169 } }
+      },
+      {
+        "locationId": "awatlu",
+        "period": { "from": { "year": 2169 } }
+      }
+    ],
+    "speciesIds": ["navi"],
+    "gender": "Female",
+    "height": { "navi": "7' 7\"" },
+    "skinColor": { "navi": "blue" },
+    "hairColor": { "navi": "black" },
+    "eyeColor": { "navi": "yellow" },
+    "parentsIds": [
+      { "id": "eywa", "relation": "creator/mother" },
+      { "id": "grace", "relation": "biological mother" },
+      { "id": "jake-sully", "relation": "adoptive father" },
+      { "id": "neytiri", "relation": "adoptive mother" }
+    ],
+    "siblingIds": [
+      { "id": "spider", "relation": "adopted brother", "order": "younger" },
+      { "id": "neteyam", "relation": "adopted brother", "order": "older" },
+      { "id": "loak", "relation": "adopted brother", "order": "younger" },
+      { "id": "tuk", "relation": "adopted sister", "order": "younger" }
+    ],
+    "extendedfamilyIds": [
+      { "id": "eytukan", "relation": "adoptive maternal grandfather" },
+      { "id": "moat", "relation": "adoptive maternal grandmother" },
+      { "id": "sylwanin", "relation": "adoptive maternal aunt" },
+      { "id": "tom-sully", "relation": "adoptive paternal uncle" }
+    ],
+    "occupations": [
+      { "occupation": "Free-diver-in-training" },
+      { "occupation": "Refugee" }
+    ],
+    "affiliations": [
+      { "id": "omatikaya", "duration": "2155-2169" },
+      { "id": "metkayina", "duration": "2169-" },
+      { "id": "resistance" }
+    ],
+    "bondedWith": ["Tanhi", "Unnamed second Ikran", "Unnamed third Ikran"],
+    "portrayedBy": "Sigourney Weaver",
+    "firstSeen": "comic-high-ground",
+    "lastSeen": "avatar-faa"
+  },
+  {
+    "id": "loak",
+    "hasPage": true,
+    "name": "Lo'ak",
+    "fullName": "Lo'ak te Suli Tsyeyk'itan",
+    "aliases": [
+      { "alias": "Brother", "note": "by Kiri and Jake" },
+      { "alias": "Cuz", "note": "by Spider" },
+      { "alias": "Penis face", "note": "by Kiri" },
+      { "alias": "Eagle eye", "note": "callsign" },
+      { "alias": "Bro", "note": "by Spider and Neteyam" },
+      { "alias": "Son", "note": "by Jake" },
+      { "alias": "Knucklehead", "note": "by Jake" },
+      { "alias": "Forest Boy", "note": "by Aonung and Tsireya" },
+      { "alias": "Five-fingered", "note": "by Aonung" },
+      { "alias": "Baby Bro", "note": "by Neteyam" },
+      { "alias": "Baby Tail", "note": "by bullies" },
+      { "alias": "Skxawng", "note": "by Kiri and Neteyam" },
+      { "alias": "Boy", "note": "by Tonowari" },
+      { "alias": "Baby Brother", "note": "by Neteyam" },
+      { "alias": "Half-breed", "note": "by Lyle Wainfleet" }
+    ],
+    "born": { "navi": "2156" },
+    "age": "14",
+    "status": "Alive",
+    "homeHistory": [
+      {
+        "locationId": "omatikaya-village",
+        "period": { "from": { "year": 2155 }, "to": { "year": 2168 } }
+      },
+      {
+        "locationId": "high-camp",
+        "period": { "from": { "year": 2168 }, "to": { "year": 2169 } }
+      },
+      {
+        "locationId": "awatlu",
+        "period": { "from": { "year": 2169 } }
+      }
+    ],
+    "speciesIds": ["navi"],
+    "gender": "Male",
+    "height": { "navi": "7' 7\"" },
+    "skinColor": { "navi": "blue" },
+    "hairColor": { "navi": "black" },
+    "eyeColor": { "navi": "yellow" },
+    "parentsIds": [
+      { "id": "jake-sully", "relation": "father" },
+      { "id": "neytiri", "relation": "mother" }
+    ],
+    "siblingIds": [
+      { "id": "spider", "relation": "adopted brother", "order": "younger" },
+      { "id": "neteyam", "relation": "brother", "order": "older" },
+      { "id": "kiri", "relation": "adopted sister", "order": "older" },
+      { "id": "tuk", "relation": "sister", "order": "younger" }
+    ],
+    "extendedfamilyIds": [
+      { "id": "eytukan", "relation": "maternal grandfather" },
+      { "id": "moat", "relation": "maternal grandmother" },
+      { "id": "sylwanin", "relation": "maternal aunt" },
+      { "id": "tom-sully", "relation": "paternal uncle" }
+    ],
+    "occupations": [
+      { "occupation": "Free-diver-in-training" },
+      { "occupation": "Refugee" },
+      { "occupation": "Warrior-in-training" }
+    ],
+    "affiliations": [
+      { "id": "omatikaya", "duration": "2155-2169" },
+      { "id": "metkayina", "duration": "2169-" }
+    ],
+    "bondedWith": [
+      "Lo'ak's Ikran",
+      "Lo'ak's Second Ikran",
+      "Payakan (tulkun spirit brother)"
+    ],
+    "portrayedBy": "Britain Dalton",
+    "firstSeen": "comic-high-ground",
+    "lastSeen": "avatar-faa"
+  },
+  {
+    "id": "tuk",
+    "hasPage": true,
+    "name": "Tuktirey",
+    "fullName": "Tuktirey te Suli Neytiri'te",
+    "aliases": [{ "alias": "Tuk", "note": "primary moniker" }],
+    "born": { "navi": "2163" },
+    "age": "7",
+    "status": "Alive",
+    "homeHistory": [
+      {
+        "locationId": "omatikaya-village",
+        "period": { "from": { "year": 2155 }, "to": { "year": 2168 } }
+      },
+      {
+        "locationId": "high-camp",
+        "period": { "from": { "year": 2168 }, "to": { "year": 2169 } }
+      },
+      {
+        "locationId": "awatlu",
+        "period": { "from": { "year": 2169 } }
+      }
+    ],
+    "speciesIds": ["navi"],
+    "gender": "Female",
+    "height": { "navi": "5' 7\"" },
+    "skinColor": { "navi": "blue" },
+    "hairColor": { "navi": "black" },
+    "eyeColor": { "navi": "yellow" },
+    "parentsIds": [
+      { "id": "jake-sully", "relation": "father" },
+      { "id": "neytiri", "relation": "mother" }
+    ],
+    "siblingIds": [
+      { "id": "spider", "relation": "adopted brother", "order": "older" },
+      { "id": "neteyam", "relation": "brother", "order": "older" },
+      { "id": "kiri", "relation": "adopted sister", "order": "older" },
+      { "id": "loak", "relation": "brother", "order": "older" }
+    ],
+    "extendedfamilyIds": [
+      { "id": "eytukan", "relation": "maternal grandfather" },
+      { "id": "moat", "relation": "maternal grandmother" },
+      { "id": "sylwanin", "relation": "maternal aunt" },
+      { "id": "tom-sully", "relation": "paternal uncle" }
+    ],
+    "occupations": [
+      { "occupation": "Free-diver-in-training" },
+      { "occupation": "Refugee" }
+    ],
+    "affiliations": [
+      { "id": "omatikaya", "duration": "2155-2169" },
+      { "id": "metkayina", "duration": "2169-" }
+    ],
+    "portrayedBy": "Trinity Bliss",
+    "firstSeen": "comic-high-ground",
+    "lastSeen": "avatar-faa"
+  },
+  {
+    "id": "spider",
+    "hasPage": true,
+    "name": "Miles Socorro",
+    "fullName": "Miles Socorro",
+    "aliases": [
+      { "alias": "Spider", "note": "by all; primary moniker" },
+      { "alias": "Monkey Boy", "note": "by Kiri" },
+      { "alias": "Pinkskin", "note": "by Neytiri" },
+      { "alias": "Kid", "note": "by Recom Quaritch and Jake" },
+      { "alias": "Miles", "note": "by Recom Quaritch" },
+      {
+        "alias": "Son",
+        "note": "by Frances Ardmore, Recom Quartich, Neytiri and Jake Sully"
+      },
+      { "alias": "Air breather", "note": "by Varang" },
+      { "alias": "Hotshot", "note": "by Recom Quartich" },
+      { "alias": "Skxawng", "note": "by Kiri and Lo'ak" },
+      { "alias": "Cuz", "note": "by Lo'ak and Rotxo" }
+    ],
+    "born": { "human": "2154" },
+    "age": "16",
+    "status": "Alive",
+    "homeHistory": [
+      {
+        "locationId": "hells-gate",
+        "period": { "from": { "year": 2154 }, "to": { "year": 2168 } }
+      },
+      {
+        "locationId": "high-camp",
+        "period": { "from": { "year": 2168 }, "to": { "year": 2169 } }
+      },
+      {
+        "locationId": "awatlu",
+        "period": { "from": { "year": 2169 } }
+      }
+    ],
+    "speciesIds": ["human"],
+    "gender": "Male",
+    "height": { "human": "6' 0\"" },
+    "skinColor": { "human": "white" },
+    "hairColor": { "human": "dark blonde" },
+    "eyeColor": { "human": "brown" },
+    "parentsIds": [
+      { "id": "miles-quaritch", "relation": "biological father" },
+      { "id": "paz-socorro", "relation": "biological mother" },
+      { "id": "jake-sully", "relation": "adoptive father" },
+      { "id": "neytiri", "relation": "adoptive mother" }
+    ],
+    "siblingIds": [
+      { "id": "loak", "relation": "adopted brother", "order": "younger" },
+      { "id": "neteyam", "relation": "adopted brother", "order": "older" },
+      { "id": "kiri", "relation": "adopted sister", "order": "older" },
+      { "id": "tuk", "relation": "adopted sister", "order": "younger" }
+    ],
+    "occupations": [{ "occupation": "Refugee" }],
+    "affiliations": [
+      { "id": "omatikaya", "duration": "2155-2169" },
+      { "id": "metkayina", "duration": "2169-" },
+      { "id": "sully-family" }
+    ],
+    "portrayedBy": "Jack Champion",
+    "firstSeen": "comic-high-ground",
+    "lastSeen": "avatar-faa"
+  },
+  {
+    "id": "eytukan",
+    "hasPage": true,
+    "name": "Eytukan",
+    "fullName": "Eytukan te Tskaha Kamun'itan",
+    "aliases": [
+      { "alias": "Father", "note": "by Neytiri and Jake" },
+      { "alias": "Sir", "note": "by Jake" },
+      { "alias": "Eytucan", "note": "by Jake" },
+      { "alias": "Clan leader", "note": "by Grace" }
+    ],
+    "died": { "navi": "2154-08-20" },
+    "status": "Deceased",
+    "homeHistory": [{ "locationId": "omatikaya-hometree" }],
+    "speciesIds": ["navi"],
+    "gender": "Male",
+    "skinColor": { "navi": "blue" },
+    "hairColor": { "navi": "black" },
+    "eyeColor": { "navi": "yellow" },
+    "parentsIds": [{ "id": "kamun", "relation": "father" }],
+    "mateId": "moat",
+    "childrenIds": [
+      { "id": "sylwanin", "relation": "daughter", "order": "older" },
+      { "id": "neytiri", "relation": "daughter", "order": "younger" }
+    ],
+    "extendedfamilyIds": [
+      { "id": "jake-sully", "relation": "son-in-law" },
+      { "id": "spider", "relation": "adopted grandson", "order": "older" },
+      { "id": "neteyam", "relation": "grandson", "order": "older" },
+      { "id": "kiri", "relation": "adopted granddaughter", "order": "older" },
+      { "id": "loak", "relation": "grandson", "order": "younger" },
+      { "id": "tuk", "relation": "granddaughter", "order": "younger" }
+    ],
+    "occupations": [{ "occupation": "Olo'eyktan" }],
+    "affiliations": [{ "id": "omatikaya" }],
+    "portrayedBy": "West Studi",
+    "firstSeen": "avatar",
+    "lastSeen": "avatar-faa"
+  },
+  {
+    "id": "moat",
+    "hasPage": true,
+    "name": "Mo'at",
+    "fullName": "Mo'at te Pohatsua Oma'ite",
+    "aliases": [
+      { "alias": "Ma Sa'nok", "note": "by Neytiri" },
+      { "alias": "Dragon Lady", "note": "by Jake" },
+      { "alias": "Spiritual ", "note": "by Grace" },
+      { "alias": "Clan leader", "note": "by Grace" }
+    ],
+    "status": "Alive",
+    "homeHistory": [
+      { "locationId": "omatikaya-hometree", "period": { "to": 2154 } },
+      {
+        "locationId": "omatikaya-village",
+        "period": { "from": 2154, "to": 2168 }
+      },
+      { "locationId": "high-camp", "period": { "from": 2168 } }
+    ],
+    "speciesIds": ["navi"],
+    "gender": "Female",
+    "height": { "navi": "8' 7\"" },
+    "skinColor": { "navi": "blue" },
+    "hairColor": { "navi": "black" },
+    "eyeColor": { "navi": "yellow" },
+    "parentsIds": [{ "id": "oma", "relation": "mother" }],
+    "mateId": "eytukan",
+    "childrenIds": [
+      { "id": "sylwanin", "relation": "daughter", "order": "older" },
+      { "id": "neytiri", "relation": "daughter", "order": "younger" }
+    ],
+    "extendedfamilyIds": [
+      { "id": "jake-sully", "relation": "son-in-law" },
+      { "id": "spider", "relation": "adopted grandson", "order": "older" },
+      { "id": "neteyam", "relation": "grandson", "order": "older" },
+      { "id": "kiri", "relation": "adopted granddaughter", "order": "older" },
+      { "id": "loak", "relation": "grandson", "order": "younger" },
+      { "id": "tuk", "relation": "granddaughter", "order": "younger" }
+    ],
+    "occupations": [{ "occupation": "Tsahik" }],
+    "affiliations": [{ "id": "omatikaya" }],
+    "portrayedBy": "CCH Pounder",
+    "firstSeen": "avatar",
+    "lastSeen": "avatar-faa"
+  },
+  {
+    "id": "grace",
+    "hasPage": true,
+    "name": "Grace Augustine",
+    "fullName": "Grace Augustine",
+    "aliases": [
+      { "alias": "Kireysi", "note": "Na'vi name" },
+      { "alias": "Ma'am", "note": "by Jake" },
+      { "alias": "Doc", "note": "by Lyle, Trudy, Jake and Quaritch" },
+      { "alias": "Sa'nok", "note": "by Neytiri and the Omatikaya children" },
+      { "alias": "Ma", "note": "by Kiri" }
+    ],
+    "born": { "human": "2097", "avatar": "2136" },
+    "died": { "human": "2154-08-21" },
+    "age": "56",
+    "status": "Deceased",
+    "homeHistory": [
+      {
+        "locationId": "earth",
+        "period": { "to": { "year": 2118 } }
+      },
+      {
+        "locationId": "hells-gate",
+        "period": { "from": { "year": 2142 }, "to": { "year": 2154 } }
+      },
+      {
+        "locationId": "site-26",
+        "period": {
+          "from": { "modifier": "late", "month": "May" },
+          "to": { "modifier": "late", "month": "August", "year": 2154 }
+        }
+      },
+      {
+        "locationId": "avatar-compound",
+        "period": {
+          "from": { "year": 2136 },
+          "to": { "year": 2154, "modifier": "mid" }
+        }
+      },
+      {
+        "locationId": "old-school-house",
+        "period": { "from": { "year": 2142 }, "to": { "year": 2152 } }
+      }
+    ],
+    "speciesIds": ["human", "avatar"],
+    "gender": "Female",
+    "height": { "actor": "6' 0\"", "avatar": "8' 7\"" },
+    "skinColor": { "human": "white", "avatar": "blue" },
+    "hairColor": { "human": "auburn", "avatar": "black" },
+    "eyeColor": { "human": "brown", "avatar": "yellow" },
+    "childrenIds": [{ "id": "kiri", "relation": "daughter" }],
+    "occupations": [
+      { "occupation": "Head of the Avatar Program", "note": "until 2154" },
+      { "occupation": "Xenobotanis" },
+      { "occupation": "Xenolinguist" },
+      { "occupation": "School teacher", "note": "2142-2152" }
+    ],
+    "affiliations": [
+      {
+        "id": "rda",
+        "status": "defected",
+        "departments": [{ "id": "sciops", "note": "avatar program" }]
+      },
+      { "id": "omatikaya" }
+    ],
+    "portrayedBy": "Sigourney Weaver",
+    "firstSeen": "avatar",
+    "lastSeen": "avatar-faa"
+  },
+  {
+    "id": "norm",
+    "hasPage": true,
+    "name": "Norm Spellman",
+    "fullName": "Norm Spellman",
+    "aliases": [
+      { "alias": "Sir", "note": "by Marinte at Site 26" },
+      { "alias": "Dopey", "note": "by Quaritch" },
+      { "alias": "Daddy", "note": "by Popiti" },
+      { "alias": "Tree-hugging-traitor", "note": "by Trudy" }
+    ],
+    "born": { "human": "2120", "avatar": "2154-05-20" },
+    "age": "See list of ages",
+    "status": "Alive",
+    "homeHistory": [
+      {
+        "locationId": "earth",
+        "period": { "to": { "year": 2148 } }
+      },
+      {
+        "locationId": "hells-gate",
+        "period": { "from": { "year": 2154 }, "to": { "year": 2168 } }
+      },
+      {
+        "locationId": "site-26",
+        "period": {
+          "from": { "modifier": "late", "month": "May" },
+          "to": { "modifier": "late", "month": "August", "year": 2154 }
+        }
+      },
+      {
+        "locationId": "high-camp",
+        "period": { "from": { "year": 2168 }, "to": { "year": 2170 } }
+      }
+    ],
+    "speciesIds": ["human", "avatar"],
+    "gender": "Male",
+    "height": { "actor": "6' 2\"", "avatar": "9' 0\"" },
+    "skinColor": { "human": "white", "avatar": "blue" },
+    "hairColor": { "human": "brown", "avatar": "black" },
+    "eyeColor": { "human": "green", "avatar": "yellow" },
+    "mateId": "mutxuk",
+    "childrenIds": [
+      { "id": "popiti", "relation": "daughter" },
+      { "id": "tuvat", "relation": "child" }
+    ],
+    "occupations": [
+      { "occupation": "Anthropologist" },
+      { "occupation": "Xenolinguist" },
+      { "occupation": "Xenobotanist" },
+      { "occupation": "Avatar Driver" },
+      { "occupation": "Head of the Avatar Program", "note": "2154-2170" }
+    ],
+    "affiliations": [
+      {
+        "id": "rda",
+        "status": "defected",
+        "departments": [{ "id": "sciops", "note": "avatar program" }]
+      },
+      { "id": "omatikaya", "duration": "2154-2169" },
+      { "id": "resistance" },
+      { "id": "prf" }
+    ],
+    "bondedWith": ["Unnamed ikran"],
+    "portrayedBy": "Joel David Moore",
+    "firstSeen": "avatar",
+    "lastSeen": "avatar-faa"
+  },
+  {
+    "id": "sylwanin",
+    "hasPage": false,
+    "name": "Sylwanin",
+    "status": "Deceased"
+  },
+  { "id": "ninat", "hasPage": false, "name": "Ninat" },
+  { "id": "eywa", "hasPage": false, "name": "Eywa" },
+  { "id": "mutxuk", "hasPage": false, "name": "Mutxuk" },
+  {
+    "id": "miles-quaritch",
+    "hasPage": true,
+    "name": "Miles Quaritch",
+    "aliases": [
+      { "alias": "Colonel", "note": "by Recom Wainfleet and Jake" },
+      { "alias": "Boss", "note": "by Recom Wainfleet" },
+      { "alias": "Demon", "note": "by Neytiri" },
+      { "alias": "Dad", "note": "by Miles Socorro" },
+      { "alias": "Sky Man", "note": "by Varang" },
+      { "alias": "Son of a bitch", "note": "by Grace Augustine" }
+    ],
+    "born": { "human": "2096", "avatar": "2154" },
+    "died": { "human": "2154-08-23" },
+    "age": "51",
+    "status": "Alive",
+    "homeHistory": [
+      {
+        "locationId": "earth"
+      },
+      {
+        "locationId": "hells-gate"
+      },
+      {
+        "locationId": "bridgehead"
+      }
+    ],
+    "speciesIds": ["human", "avatar"],
+    "gender": "Male",
+    "height": {
+      "human": "5' 10\"",
+      "avatar": "9' 5\""
+    },
+    "skinColor": { "human": "white", "avatar": "blue" },
+    "hairColor": { "human": "brown", "avatar": "black" },
+    "eyeColor": { "human": "blue", "avatar": "yellow" },
+    "mateId": "varang",
+    "childrenIds": [{ "id": "spider", "relation": "son" }],
+    "occupations": [
+      { "occupation": "U.S. Marine Corps Officer", "note": "formerly" },
+      { "occupation": "SecOps Colonel", "note": "Commander of 1st Recom Unit" }
+    ],
+    "affiliations": [
+      { "id": "us-marine-corp", "status": "formerly" },
+      { "id": "rda", "departments": [{ "id": "secops" }] },
+      { "id": "mangkwan" }
+    ],
+    "portrayedBy": "Stephen Lang",
+    "firstSeen": "avatar",
+    "lastSeen": "avatar-faa"
+  },
+  {
+    "id": "paz-socorro",
+    "hasPage": false,
+    "name": "Paz Socorro",
+    "status": "Deceased"
+  },
+  { "id": "kamun", "hasPage": false, "name": "Kamun" },
+  { "id": "oma", "hasPage": false, "name": "Oma" },
+  { "id": "popiti", "hasPage": false, "name": "Popiti" },
+  { "id": "tuvat", "hasPage": false, "name": "Tuvat" },
+  {
+    "id": "varang",
+    "hasPage": true,
+    "name": "Varang",
+    "aliases": [
+      { "alias": "Cupcake", "note": "by Recom Quaritch" },
+      { "alias": "Baby", "note": "by Recom Quaritch" },
+      { "alias": "Little Missy", "note": "by Franes Ardmore" },
+      { "alias": "Witch", "note": "by Neytiri" },
+      { "alias": "Bitch", "note": "by Kiri" }
+    ],
+    "status": "Alive",
+    "homeHistory": [{ "locationId": "ash-village" }],
+    "speciesIds": ["navi"],
+    "gender": "Female",
+    "skinColor": { "navi": "blue" },
+    "hairColor": {
+      "navi": "black"
+    },
+    "eyeColor": { "navi": "yellow" },
+    "mateId": "miles-quaritch",
+    "occupations": [
+      {
+        "occupation": "Olo'eykte"
+      },
+      {
+        "occupation": "Tsahik"
+      }
+    ],
+    "affiliations": [{ "id": "mangkwan" }],
+    "bondedWith": ["Nightwraith"],
+    "portrayedBy": "Oona Chaplin",
+    "firstSeen": "avatar-faa",
+    "lastSeen": "avatar-faa"
+  },
+  { "id": "bob", "hasPage": false, "name": "Bob" }
+]
