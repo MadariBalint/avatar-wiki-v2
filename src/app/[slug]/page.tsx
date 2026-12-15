@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import InfoBoxForEntry from "@/components/infobox/InfoBoxForEntry";
 import MarkdownRenderer from "@/components/MarkdownRenderer";
 import {
   getArticleMarkdown,
@@ -8,6 +9,9 @@ import {
   getEntry,
   getEntryTitle,
 } from "@/lib/content";
+
+// Only known article slugs exist; anything else is a real 404.
+export const dynamicParams = false;
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -52,6 +56,9 @@ export default async function ArticlePage({ params }: Props) {
       <h1 className="font-papyrus mt-3 mb-8 hidden text-4xl md:mt-5 md:flex">
         {getEntryTitle(entry)}
       </h1>
+      <div className="lg:md-10 mb-10 flex justify-center font-[verdana] md:float-right md:ml-5">
+        <InfoBoxForEntry entry={entry} />
+      </div>
       <div className="px-10 md:px-0 md:pt-1">
         <MarkdownRenderer content={markdown} />
       </div>
