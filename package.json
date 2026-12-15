@@ -10,7 +10,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check:content": "tsx --conditions=react-server scripts/check-content.ts"
   },
   "dependencies": {
     "next": "16.5.1",
@@ -36,6 +37,7 @@
     "tsx": "^4.23.16",
     "typescript": "^5",
     "unified": "^11.0.5",
+    "vfile": "^6.0.3",
     "vitest": "^5.1.2"
   }
 }

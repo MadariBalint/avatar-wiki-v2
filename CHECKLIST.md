@@ -31,11 +31,11 @@ Old site for reference: `~/Documents/avatar-wiki` · live at https://avatar-wiki
 
 ## Phase 2: Content layer
 
-- [ ] 🤖 2.1 Copy `public/data`, `public/content`, `public/images`, `public/fonts` and `src/assets` from the old repo
-- [ ] 🤖 2.2 Write Zod schemas and TypeScript types for every JSON collection
-- [ ] 🤖 2.3 Write `lib/content.ts`, which loads, validates and merges the data and reads articles by slug
-- [ ] 🤖 2.4 Write the `[[Wiki Link]]` resolver as a remark plugin
-- [ ] 🤖 2.5 Add a `check:content` script that reports broken ids, missing images and broken `[[links]]`
+- [x] 🤖 2.1 Copy `public/data`, `public/content`, `public/images`, `public/fonts` and `src/assets` from the old repo
+- [x] 🤖 2.2 Write Zod schemas and TypeScript types for every JSON collection
+- [x] 🤖 2.3 Write `lib/content.ts`, which loads, validates and merges the data and reads articles by slug
+- [x] 🤖 2.4 Write the `[[Wiki Link]]` resolver as a remark plugin
+- [x] 🤖 2.5 Add a `check:content` script that reports broken ids, missing images and broken `[[links]]`
 - [ ] 👤 Look at the `check:content` report and decide what to fix in the content (e.g. the typo'd links)
 - [ ] 👤 Merge the Phase 2 PR
 
