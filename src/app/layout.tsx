@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Header from "@/components/layout/Header";
 import ScrollToTop from "@/components/layout/ScrollToTop";
@@ -13,6 +13,15 @@ const papyrus = localFont({
   variable: "--font-papyrus-face",
   display: "swap",
 });
+
+// `cover` lets the page use the whole screen; the safe-area padding keeps
+// content clear of the notch. Pinch zoom stays on.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#e0f2fe",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

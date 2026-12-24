@@ -13,9 +13,9 @@ export default function Template({ children }: { children: ReactNode }) {
 
   return (
     <motion.div
-      className="mt-3 min-h-screen lg:mt-5"
-      initial={motionState.navigated ? { opacity: 0, y: 10 } : false}
-      animate={{ opacity: 1, y: 0 }}
+      className="min-h-dvh pb-16"
+      initial={motionState.navigated ? { opacity: 0 } : false}
+      animate={{ opacity: 1 }}
       transition={{ duration: 0.3 }}
     >
       {children}

@@ -1,64 +1,37 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import avatarFaaLogo from "@/assets/icons/avatar-faa-logo.webp";
-import avatarLogo from "@/assets/icons/avatar-logo.webp";
-import avatarTwowLogo from "@/assets/icons/avatar-twow-logo.webp";
-import avatarsLogo from "@/assets/icons/avatars-logo.webp";
-import faunaLogo from "@/assets/icons/fauna-logo.webp";
-import floraLogo from "@/assets/icons/flora-logo.webp";
-import gamesLogo from "@/assets/icons/games-logo.webp";
-import gunLogo from "@/assets/icons/gun-logo.webp";
-import humanLogo from "@/assets/icons/human-logo.webp";
-import naviLogo from "@/assets/icons/navi-logo.webp";
-import rdaLogo from "@/assets/icons/RDA-logo.webp";
-import vehicleLogo from "@/assets/icons/vehicle-logo.webp";
-
-import Section from "./Section";
-import SectionHeading from "./SectionHeading";
-
-const ITEMS = [
-  { href: "/avatar", label: "Avatar", icon: avatarLogo },
-  {
-    href: "/avatar-twow",
-    label: "Avatar: The Way of Water",
-    icon: avatarTwowLogo,
-  },
-  { href: "/avatar-faa", label: "Avatar: Fire and Ash", icon: avatarFaaLogo },
-  { href: "/category/games", label: "Games", icon: gamesLogo },
-  { href: "/category/avatars", label: "Avatars", icon: avatarsLogo },
-  { href: "/category/navi", label: "Na'vi", icon: naviLogo },
-  { href: "/category/humans", label: "Humans", icon: humanLogo },
-  { href: "/category/flora", label: "Flora", icon: floraLogo },
-  { href: "/category/fauna", label: "Fauna", icon: faunaLogo },
-  { href: "/category/rda", label: "RDA", icon: rdaLogo },
-  { href: "/category/vehicles", label: "Vehicles", icon: vehicleLogo },
-  { href: "/category/weapons", label: "Weapons", icon: gunLogo },
-];
+import SectionHeading from "@/components/SectionHeading";
+import { CATEGORY_TILES, FILM_TILES } from "@/lib/nav";
 
 export default function Explore() {
+  // The featured characters follow below, so their tile is left to the menu.
+  const tiles = [
+    ...FILM_TILES,
+    ...CATEGORY_TILES.filter((t) => t.href !== "/category/characters"),
+  ];
+
   return (
-    <Section>
-      <SectionHeading title="Explore" />
-      <div className="grid grid-cols-6 justify-center justify-items-center gap-y-3 py-3 lg:grid-cols-[repeat(6,max-content)] lg:gap-x-3">
-        {ITEMS.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            aria-label={item.label}
-            className="transition-all duration-250 hover:scale-115"
-          >
-            <div className="relative">
+    <section>
+      <SectionHeading title="Browse" />
+      <ul className="grid grid-cols-4 gap-x-2 gap-y-4 md:grid-cols-6">
+        {tiles.map((tile) => (
+          <li key={tile.href}>
+            <Link
+              href={tile.href}
+              className="flex flex-col items-center gap-1 text-center text-xs leading-snug"
+            >
               <Image
-                className="rounded-full"
-                src={item.icon}
+                src={tile.icon}
                 alt=""
-                sizes="(min-width: 1024px) 64px, 15vw"
+                sizes="64px"
+                className="h-15 w-15 rounded-full object-cover"
               />
-            </div>
-          </Link>
+              {tile.label}
+            </Link>
+          </li>
         ))}
-      </div>
-    </Section>
+      </ul>
+    </section>
   );
 }

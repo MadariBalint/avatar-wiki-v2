@@ -15,9 +15,9 @@ import {
 export default function FaunaInfoBox({ data }: { data: EntryOf<"fauna"> }) {
   return (
     <InfoBox
-      title={data.humanName ?? data.naviName}
       imageSrc={getEntryImageSrc(data)!}
       imageAlt={data.id}
+      keyFacts={[["Na'vi name", data.naviName]]}
     >
       <InfoSectionHeading first>Species Information</InfoSectionHeading>
       <InfoSection spacing="space-y-3">

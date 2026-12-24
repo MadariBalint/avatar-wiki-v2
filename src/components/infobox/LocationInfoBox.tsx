@@ -12,9 +12,9 @@ export default function LocationInfoBox({
 }) {
   return (
     <InfoBox
-      title={data.name}
       imageSrc={getEntryImageSrc(data)!}
       imageAlt={data.id}
+      keyFacts={[]}
     >
       <InfoSectionHeading first>Location Information</InfoSectionHeading>
       <InfoSection>

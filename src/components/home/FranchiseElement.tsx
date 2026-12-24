@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-export { FRANCHISE_GROUPS } from "./franchise-groups";
+import { getPublicImageSize } from "@/lib/image-size";
 
 export type FranchiseItem = {
   id: string;
@@ -10,49 +10,47 @@ export type FranchiseItem = {
   hasPage: boolean;
 };
 
-function Poster({
-  item,
-  className = "",
-}: {
-  item: FranchiseItem;
-  className?: string;
-}) {
-  return (
-    <div className={`my-1 flex h-full flex-col items-center ${className}`}>
-      <div className="m-3 flex h-48 w-32 flex-col lg:h-80 lg:w-56">
-        <div className="relative h-full w-full">
-          <Image
-            className="rounded-md object-cover shadow-md/60 shadow-black"
-            src={`/images/franchise/${item.type}/${item.id}-poster.webp`}
-            alt={`${item.title} poster`}
-            fill
-            sizes="(min-width: 1024px) 224px, 128px"
-          />
-        </div>
-      </div>
-      <div className="mx-10 flex max-w-32 flex-row justify-center rounded-xl bg-sky-400/20 px-2 py-1 shadow-xs/30 shadow-black lg:max-w-56">
-        <span className="text-center">{item.title}</span>
-      </div>
-    </div>
-  );
-}
+export const posterSrc = (item: Pick<FranchiseItem, "id" | "type">) =>
+  `/images/franchise/${item.type}/${item.id}-poster.webp`;
 
 /** A franchise poster with its title, linked to its article when it has one. */
 export default function FranchiseElement({
   item,
-  className = "",
-  linkClassName = "block transition-all duration-150 hover:scale-105",
+  frameRatio,
 }: {
   item: FranchiseItem;
-  className?: string;
-  linkClassName?: string;
+  /** Width / height of the space for the cover, shared by the whole tab. */
+  frameRatio: number;
 }) {
-  const poster = <Poster item={item} />;
+  const src = posterSrc(item);
+  const { width, height } = getPublicImageSize(src);
+  const poster = (
+    <>
+      {/* Equal frames keep the titles of a row on one line. */}
+      <span
+        className="flex w-full items-center justify-center"
+        style={{ aspectRatio: frameRatio }}
+      >
+        <Image
+          src={src}
+          alt=""
+          width={width}
+          height={height}
+          sizes="(min-width: 768px) 176px, 30vw"
+          /* Fill the frame's width or height, whichever the cover reaches first. */
+          className={`rounded-lg shadow-md ${width / height >= frameRatio ? "h-auto w-full" : "h-full w-auto"}`}
+        />
+      </span>
+      <span className="mt-2 block text-center text-xs leading-snug">
+        {item.title}
+      </span>
+    </>
+  );
   return item.hasPage ? (
-    <Link href={`/${item.id}`} className={`${linkClassName} ${className}`}>
+    <Link href={`/${item.id}`} className="block">
       {poster}
     </Link>
   ) : (
-    <div className={className}>{poster}</div>
+    poster
   );
 }

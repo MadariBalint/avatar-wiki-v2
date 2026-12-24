@@ -3,45 +3,56 @@ import type { ReactNode } from "react";
 
 import { getPublicImageSize } from "@/lib/image-size";
 
-/** The outer frame shared by all info boxes: title, image, then sections. */
+import FactsPanel from "./FactsPanel";
+import InfoBoxRow from "./InfoBoxRow";
+
+export type KeyFact = [label: string, value: string | string[] | undefined];
+
+/**
+ * The picture and facts of an article. On phones the two sit either side of the
+ * opening paragraph (`order-*`); on wide screens they form the right column.
+ */
 export function InfoBox({
-  title,
   imageSrc,
   imageAlt,
-  className = "w-80",
+  keyFacts,
   children,
 }: {
-  title: string;
   imageSrc: string;
   imageAlt: string;
-  className?: string;
+  keyFacts: KeyFact[];
   children: ReactNode;
 }) {
   const { width, height } = getPublicImageSize(imageSrc);
   return (
-    <aside className={`flex ${className} flex-col items-center text-sm`}>
-      <div className="mt-2 mb-1 flex w-full justify-center rounded-2xl border border-sky-600 bg-sky-800/40 p-2 text-xl">
-        <h2>{title}</h2>
-      </div>
-      <div>
-        <Image
-          className="h-auto max-w-full rounded-2xl"
-          src={imageSrc}
-          alt={imageAlt}
-          width={width}
-          height={height}
-          sizes="320px"
-          priority
-        />
-      </div>
-      <div className="mt-1 w-full divide-y-2 divide-solid divide-sky-400 rounded-2xl border-2 border-sky-400 p-2">
-        {children}
-      </div>
-    </aside>
+    <div className="contents lg:col-start-3 lg:row-span-3 lg:row-start-1 lg:flex lg:flex-col lg:gap-3 lg:self-start">
+      {/* Never cropped: wide pictures fill the width, tall ones stop at 360px. */}
+      <Image
+        className="order-3 mx-auto h-auto max-h-90 w-auto max-w-full rounded-2xl lg:max-h-none lg:w-full"
+        src={imageSrc}
+        alt={imageAlt}
+        width={width}
+        height={height}
+        sizes="(min-width: 1024px) 320px, 100vw"
+        priority
+      />
+      <aside aria-label="Facts" className="order-5">
+        <FactsPanel
+          keyFacts={keyFacts
+            .filter(([, value]) => value)
+            .map(([label, value]) => (
+              <InfoBoxRow key={label} label={label}>
+                {Array.isArray(value) ? value.join(", ") : value}
+              </InfoBoxRow>
+            ))}
+        >
+          {children}
+        </FactsPanel>
+      </aside>
+    </div>
   );
 }
 
-/** A heading band. The first one of a box is rounded at the top. */
 export function InfoSectionHeading({
   first = false,
   children,
@@ -50,11 +61,9 @@ export function InfoSectionHeading({
   children: ReactNode;
 }) {
   return (
-    <div
-      className={`flex justify-center bg-sky-700/30 text-lg ${first ? "rounded-t-xl" : ""}`}
-    >
+    <h2 className={`font-papyrus text-lg ${first ? "" : "mt-3"}`}>
       {children}
-    </div>
+    </h2>
   );
 }
 
@@ -65,7 +74,5 @@ export function InfoSection({
   spacing?: "space-y-2" | "space-y-3";
   children: ReactNode;
 }) {
-  return (
-    <div className={`${spacing} divide-y-1 divide-sky-400`}>{children}</div>
-  );
+  return <div className={`${spacing} divide-y divide-sky-100`}>{children}</div>;
 }

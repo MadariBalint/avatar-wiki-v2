@@ -17,9 +17,12 @@ function sectionTitle(categories: EntryOf<"rda">["categories"]): string {
 export default function RdaInfoBox({ data }: { data: EntryOf<"rda"> }) {
   return (
     <InfoBox
-      title={data.name}
       imageSrc={getEntryImageSrc(data)!}
       imageAlt={data.id}
+      keyFacts={[
+        ["Manufacturer", data.manufacturer],
+        ["Model", data.model],
+      ]}
     >
       <InfoSectionHeading first>
         {sectionTitle(data.categories)}

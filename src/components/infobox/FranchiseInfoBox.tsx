@@ -33,10 +33,13 @@ export default function FranchiseInfoBox({
 
   return (
     <InfoBox
-      title={data.title}
       imageSrc={getEntryImageSrc(data)!}
       imageAlt={`${data.id}-poster`}
-      className="w-88 md:w-72 lg:w-80"
+      keyFacts={[
+        ["Director", data.director],
+        ["Developer", data.developer],
+        ["Author", data.author],
+      ]}
     >
       <InfoSectionHeading first>Information</InfoSectionHeading>
       <InfoSection>

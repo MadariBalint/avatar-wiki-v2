@@ -8,13 +8,10 @@ import { searchEntries, type SearchRecord } from "@/lib/search";
 
 type Props = {
   index: readonly SearchRecord[];
-  /** Called after a result was opened, or when Escape is pressed with an empty box. */
-  onClose?: () => void;
-  autoFocus?: boolean;
 };
 
 /** Autocomplete search. Arrow keys move, Enter opens, Escape closes. */
-export default function SearchBox({ index, onClose, autoFocus }: Props) {
+export default function SearchBox({ index }: Props) {
   const router = useRouter();
   const listId = useId();
   const [query, setQuery] = useState("");
@@ -28,7 +25,6 @@ export default function SearchBox({ index, onClose, autoFocus }: Props) {
   function finish() {
     setQuery("");
     setActive(-1);
-    onClose?.();
   }
 
   function openResult(result: SearchRecord) {
@@ -61,12 +57,12 @@ export default function SearchBox({ index, onClose, autoFocus }: Props) {
     }
   }
 
-  const border = focused ? "border-sky-600/70" : "border-sky-600/10";
+  const border = focused ? "border-sky-600" : "border-sky-600/40";
 
   return (
-    <div className="relative grow">
+    <div className="grow md:relative">
       <input
-        type="text"
+        type="search"
         role="combobox"
         aria-label="Search the wiki"
         aria-expanded={open}
@@ -76,9 +72,9 @@ export default function SearchBox({ index, onClose, autoFocus }: Props) {
           open && active >= 0 ? `${listId}-${active}` : undefined
         }
         autoComplete="off"
-        autoFocus={autoFocus}
+        enterKeyHint="search"
         value={query}
-        placeholder="Search the wiki..."
+        placeholder="Search"
         onChange={(e) => {
           setQuery(e.target.value);
           setActive(-1);
@@ -87,13 +83,14 @@ export default function SearchBox({ index, onClose, autoFocus }: Props) {
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
         onKeyDown={onKeyDown}
-        className={`w-full border-2 bg-white/60 px-3 py-1 outline-none ${border} ${open ? "rounded-t-lg" : "rounded-lg"}`}
+        /* 16px text: iOS zooms the whole page into anything smaller. */
+        className={`h-11 w-full min-w-0 appearance-none rounded-xl border-2 bg-white px-3 text-base outline-none ${border}`}
       />
       {open && (
         <div
           id={listId}
           role="listbox"
-          className={`absolute top-full left-0 w-full rounded-b-lg border-2 border-t-0 bg-sky-100 px-3 py-1 ${border}`}
+          className="absolute inset-x-3 top-full max-h-[55dvh] overflow-y-auto overscroll-contain rounded-b-xl border-2 border-sky-600/40 bg-white px-2 py-1 shadow-lg md:inset-x-0"
         >
           {results.length > 0 ? (
             results.map((result, i) => (
@@ -105,14 +102,14 @@ export default function SearchBox({ index, onClose, autoFocus }: Props) {
                 href={`/${result.id}`}
                 onClick={finish}
                 onMouseEnter={() => setActive(i)}
-                className={`block rounded px-1 py-0.5 ${i === active ? "bg-sky-600/20" : ""}`}
+                className={`flex min-h-11 flex-col justify-center rounded px-2 py-1 ${i === active ? "bg-sky-600/20" : ""}`}
               >
-                <div>{result.label}</div>
+                <span>{result.label}</span>
                 <small className="text-sky-900/70">{result.type}</small>
               </Link>
             ))
           ) : (
-            <div>No results found</div>
+            <div className="px-2 py-3">No results found</div>
           )}
         </div>
       )}

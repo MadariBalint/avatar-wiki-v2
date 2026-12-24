@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import Contents from "@/components/Contents";
 import InfoBoxForEntry from "@/components/infobox/InfoBoxForEntry";
 import MarkdownRenderer from "@/components/MarkdownRenderer";
 import {
@@ -9,6 +11,19 @@ import {
   getEntry,
   getEntryTitle,
 } from "@/lib/content";
+import { CATEGORIES, type CategorySlug } from "@/lib/categories";
+import { getHeadings, splitIntro } from "@/lib/headings";
+import type { WikiEntry } from "@/lib/schemas";
+
+/** The category page an article is listed on, for the link above its title. */
+const CATEGORY_OF_TYPE: Partial<
+  Record<WikiEntry["articleType"], CategorySlug>
+> = {
+  characters: "characters",
+  fauna: "fauna",
+  flora: "flora",
+  rda: "rda",
+};
 
 // Only known article slugs exist; anything else is a real 404.
 export const dynamicParams = false;
@@ -51,16 +66,35 @@ export default async function ArticlePage({ params }: Props) {
   const markdown = getArticleMarkdown(slug);
   if (!entry || markdown === null) notFound();
 
+  const headings = getHeadings(markdown);
+  const [intro, rest] = splitIntro(markdown);
+  const category = CATEGORY_OF_TYPE[entry.articleType];
+
   return (
-    <main className="flex min-h-screen flex-col md:mx-auto md:block md:max-w-3xl md:px-3 lg:max-w-5xl">
-      <h1 className="font-papyrus mt-3 mb-8 hidden text-4xl md:mt-5 md:flex">
-        {getEntryTitle(entry)}
-      </h1>
-      <div className="lg:md-10 mb-10 flex justify-center font-[verdana] md:float-right md:ml-5">
-        <InfoBoxForEntry entry={entry} />
+    /* One column on phones and tablets; contents, text and facts on wide screens. */
+    <main className="page-x mx-auto flex max-w-2xl flex-col gap-3 lg:grid lg:max-w-7xl lg:grid-cols-[13rem_minmax(0,1fr)_20rem] lg:grid-rows-[auto_auto_1fr] lg:gap-x-8 lg:pt-4">
+      {headings.length > 0 && <Contents headings={headings} />}
+      <div className="order-2 pt-3 lg:col-start-2 lg:row-start-1 lg:pt-0">
+        {category && (
+          <Link
+            href={`/category/${category}`}
+            className="text-xs text-sky-800 underline"
+          >
+            {CATEGORIES[category].title}
+          </Link>
+        )}
+        <h1 className="font-papyrus text-3xl md:text-4xl">
+          {getEntryTitle(entry)}
+        </h1>
       </div>
-      <div className="px-10 md:px-0 md:pt-1">
-        <MarkdownRenderer content={markdown} />
+      <InfoBoxForEntry entry={entry} />
+      {intro && (
+        <div className="order-4 min-w-0 lg:col-start-2 lg:row-start-2">
+          <MarkdownRenderer content={intro} />
+        </div>
+      )}
+      <div className="order-6 min-w-0 lg:col-start-2 lg:row-start-3">
+        <MarkdownRenderer content={rest} />
       </div>
     </main>
   );

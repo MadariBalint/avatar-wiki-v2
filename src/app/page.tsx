@@ -8,12 +8,17 @@ export const revalidate = 86400;
 
 export default function Home() {
   return (
-    <main>
-      <h1 className="sr-only">Avatar Wiki</h1>
-      <About />
+    <main className="page-x mx-auto max-w-5xl pt-5">
+      <h1 className="font-papyrus text-3xl md:text-center md:text-5xl">
+        Explore Pandora
+      </h1>
+      <p className="mt-1 text-sm text-sky-950/80 md:text-center">
+        Characters, creatures, places and the RDA
+      </p>
       <Explore />
-      <Franchise />
       <FeaturedCharacters />
+      <Franchise />
+      <About />
     </main>
   );
 }
