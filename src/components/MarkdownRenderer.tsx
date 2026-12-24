@@ -5,6 +5,8 @@ import Markdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 
 import { getWikiIndex } from "@/lib/content";
+import { slugifyHeading } from "@/lib/headings";
+import rehypeTableLabels from "@/lib/table-labels";
 import remarkWikiLinks from "@/lib/wiki-links";
 
 /** Plain text of a React node tree (used to build heading anchors). */
@@ -17,15 +19,6 @@ function getNodeText(node: ReactNode): string {
   return "";
 }
 
-/** "Age (Navi)" → "age-navi", so links like `#age` keep working. */
-function slugifyHeading(text: string): string {
-  return text
-    .toLowerCase()
-    .trim()
-    .replace(/[^\w\s-]/g, "")
-    .replace(/\s+/g, "-");
-}
-
 function heading(Tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6") {
   return function Heading({
     children,
@@ -35,7 +28,7 @@ function heading(Tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6") {
     return (
       <Tag
         id={slugifyHeading(getNodeText(children))}
-        className="scroll-mt-36"
+        className="scroll-mt-[calc(var(--header-h)+3.5rem)] lg:scroll-mt-[calc(var(--header-h)+1rem)]"
         {...props}
       >
         {children}
@@ -56,7 +49,7 @@ function MarkdownLink({
   if (isExternal) {
     return (
       <a
-        className="text-sky-600"
+        className="text-sky-800"
         href={href}
         target="_blank"
         rel="noopener noreferrer"
@@ -68,14 +61,14 @@ function MarkdownLink({
   }
   if (isSpecial) {
     return (
-      <a className="text-sky-600" href={href} {...props}>
+      <a className="text-sky-800" href={href} {...props}>
         {children}
       </a>
     );
   }
   return (
     <Link
-      className="text-sky-600 no-underline hover:underline"
+      className="text-sky-800 no-underline hover:underline"
       href={href}
       {...props}
     >
@@ -93,18 +86,21 @@ const components: Components = {
   h5: heading("h5"),
   h6: heading("h6"),
   table: ({ node: _node, ...props }) => (
-    <div className="w-full overflow-x-auto">
-      <table className="w-full table-auto border border-sky-600" {...props} />
+    <div className="article-table w-full">
+      <table className="w-full table-auto text-sm" {...props} />
     </div>
   ),
   thead: ({ node: _node, ...props }) => (
     <thead className="bg-sky-300" {...props} />
   ),
   th: ({ node: _node, ...props }) => (
-    <th className="border border-sky-600 px-4 py-2 text-left" {...props} />
+    <th
+      className="border border-sky-600 px-2 py-2 text-left md:px-4"
+      {...props}
+    />
   ),
   td: ({ node: _node, ...props }) => (
-    <td className="border border-sky-600 px-4 py-2" {...props} />
+    <td className="border-sky-600 px-3 py-2 @min-[40rem]:border" {...props} />
   ),
   tr: ({ node: _node, ...props }) => (
     <tr className="hover:bg-sky-200" {...props} />
@@ -114,8 +110,9 @@ const components: Components = {
 /** Renders article Markdown, resolving `[[Wiki Links]]` against the wiki index. */
 export default function MarkdownRenderer({ content }: { content: string }) {
   return (
-    <article className="prose max-w-none">
+    <article className="prose prose-headings:text-ink text-ink max-w-none">
       <Markdown
+        rehypePlugins={[rehypeTableLabels]}
         remarkPlugins={[
           remarkGfm,
           [remarkWikiLinks, { index: getWikiIndex() }],

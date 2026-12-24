@@ -71,12 +71,18 @@ Old site for reference: `~/Documents/avatar-wiki` · live at https://avatar-wiki
 ## Phase 6: Go live
 
 - [x] 👤 Final full click-through of the v2 preview
-- [ ] 👤 (Optional) Make the GitHub repo public for your portfolio
+- [x] 👤 (Optional) Make the GitHub repo public for your portfolio
 - [x] 👤 In the **existing** avatar-wiki Vercel project: Settings → Git → disconnect `avatar-wiki`, connect `avatar-wiki-v2` (Claude walks you through this live)
 - [x] 👤 Check that https://avatar-wiki.vercel.app now serves v2
 - [x] 👤 Delete the temporary Vercel project
 - [x] 🤖 6.1 Archive note in the old repo README pointing to v2 (PR: MadariBalint/avatar-wiki#1)
-- [ ] 👤 (Optional) Protect `main` on GitHub so changes land only through PRs
+- [x] 👤 (Optional) Protect `main` on GitHub so changes land only through PRs
+
+## Redesign (2026-12-24)
+
+- [x] 🤖 New layout for phones, tablets and computers, from the approved mockup
+- [ ] 👤 Check the Vercel preview on your phone and computer
+- [ ] 👤 Merge the redesign PR
 
 ## Phase 7: Later, only if needed
 

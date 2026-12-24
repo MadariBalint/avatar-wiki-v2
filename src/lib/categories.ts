@@ -40,9 +40,8 @@ export const CATEGORIES: Record<
   },
 };
 
-/** Links in the header menu, in order. */
+/** Links shown in the header on wide screens; the menu has every category. */
 export const MENU_LINKS: { label: string; href: string }[] = [
-  { label: "Home", href: "/" },
   { label: "Characters", href: "/category/characters" },
   { label: "Na'vi", href: "/category/navi" },
   { label: "RDA", href: "/category/rda" },

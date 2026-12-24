@@ -1,11 +1,8 @@
+import SectionHeading from "@/components/SectionHeading";
 import { getEntriesByType, getArticleSlugs } from "@/lib/content";
 
 import FranchiseElement, { type FranchiseItem } from "./FranchiseElement";
-import LargeFranchise from "./LargeFranchise";
-import MediumFranchise from "./MediumFranchise";
-import MobileOnlyFranchise from "./MobileOnlyFranchise";
-import Section from "./Section";
-import SectionHeading from "./SectionHeading";
+import FranchiseTabs from "./FranchiseTabs";
 
 export default function Franchise() {
   const slugs = new Set(getArticleSlugs());
@@ -16,29 +13,29 @@ export default function Franchise() {
     hasPage: slugs.has(entry.id),
   }));
 
-  const panel = (type: FranchiseItem["type"]) =>
-    items
-      .filter((item) => item.type === type)
-      .map((item) => <FranchiseElement key={item.id} item={item} />);
-  const panels = {
-    movies: panel("movies"),
-    games: panel("games"),
-    comics: panel("comics"),
-    books: panel("books"),
-  };
+  const panel = (type: FranchiseItem["type"]) => (
+    <ul className="flex flex-wrap items-start justify-center gap-3 pt-4">
+      {items
+        .filter((item) => item.type === type)
+        .map((item) => (
+          <li key={item.id} className="w-[calc((100%-1.5rem)/3)] md:w-44">
+            <FranchiseElement item={item} />
+          </li>
+        ))}
+    </ul>
+  );
 
   return (
-    <Section>
+    <section>
       <SectionHeading title="Avatar Franchise" />
-      <div className="md:hidden">
-        <MobileOnlyFranchise items={items} />
-      </div>
-      <div className="hidden md:block lg:hidden">
-        <MediumFranchise items={items} />
-      </div>
-      <div className="hidden lg:block">
-        <LargeFranchise panels={panels} />
-      </div>
-    </Section>
+      <FranchiseTabs
+        panels={{
+          movies: panel("movies"),
+          games: panel("games"),
+          comics: panel("comics"),
+          books: panel("books"),
+        }}
+      />
+    </section>
   );
 }

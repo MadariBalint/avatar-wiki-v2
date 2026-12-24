@@ -8,9 +8,9 @@ import { renderHabitat, renderSeen } from "./render";
 export default function FloraInfoBox({ data }: { data: EntryOf<"flora"> }) {
   return (
     <InfoBox
-      title={data.humanName}
       imageSrc={getEntryImageSrc(data)!}
       imageAlt={data.id}
+      keyFacts={[["Na'vi name", data.naviName]]}
     >
       <InfoSectionHeading first>Flora Information</InfoSectionHeading>
       <InfoSection>

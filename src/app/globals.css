@@ -6,10 +6,76 @@
   --font-papyrus: var(--font-papyrus-face), serif;
 }
 
+@theme {
+  --font-body: Verdana, Geneva, "DejaVu Sans", sans-serif;
+  --color-ink: #0b2a40;
+}
+
+:root {
+  /* Header height, including the notch area on phones that have one. */
+  --header-h: calc(3.75rem + env(safe-area-inset-top, 0px));
+}
+
+html {
+  /* Stops iOS from enlarging text when the phone is turned sideways. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 html,
 body {
   margin: 0;
   min-height: 100dvh;
   width: 100%;
   background-color: rgb(224 242 254); /* Tailwind sky-100 */
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  overflow-wrap: break-word;
+}
+
+/* Page width and side padding, clear of rounded corners and notches. */
+@utility page-x {
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+
+/* Article tables: in a narrow column each row becomes a labelled list. */
+.article-table {
+  container-type: inline-size;
+}
+
+@container (width < 40rem) {
+  .article-table table,
+  .article-table tbody,
+  .article-table tr,
+  .article-table td {
+    display: block;
+  }
+
+  /* Each cell shows its column name instead. */
+  .article-table thead {
+    display: none;
+  }
+
+  .article-table tr {
+    margin-bottom: 0.5rem;
+    border-radius: 0.75rem;
+    background: white;
+    padding: 0.25rem 0.75rem;
+  }
+
+  .article-table td {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0.375rem 0;
+  }
+
+  .article-table td::before {
+    content: attr(data-label);
+    opacity: 0.8;
+  }
 }

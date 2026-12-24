@@ -26,9 +26,14 @@ export default function CharacterInfoBox({
 
   return (
     <InfoBox
-      title={data.name}
       imageSrc={getEntryImageSrc(data)!}
       imageAlt={`${data.id}-face`}
+      keyFacts={[
+        ["Full name", data.fullName],
+        ["Status", data.status],
+        ["Gender", data.gender],
+        ["Portrayed by", data.portrayedBy],
+      ]}
     >
       <InfoSectionHeading first>Biographical information</InfoSectionHeading>
       <InfoSection>
