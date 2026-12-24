@@ -55,8 +55,8 @@ Old site for reference: `~/Documents/avatar-wiki` · live at https://avatar-wiki
 - [x] 🤖 4.3 Category pages under `/category/[name]` (all 10 categories, A–Z grouping)
 - [x] 🤖 4.4 Home page: explore section, franchise sections, daily featured entries, about
 - [x] 🤖 4.5 Page transitions with Motion
-- [ ] 👤 Check the preview on desktop **and** phone: menu, search, every category page
-- [ ] 👤 Merge the Phase 4 PR
+- [x] 👤 Check the preview on desktop **and** phone: menu, search, every category page
+- [x] 👤 Merge the Phase 4 PR
 
 ## Phase 5: Polish
 
@@ -65,16 +65,16 @@ Old site for reference: `~/Documents/avatar-wiki` · live at https://avatar-wiki
 - [x] 🤖 5.3 Sitemap, robots.txt, Open Graph images per article
 - [x] 🤖 5.4 Lighthouse and accessibility pass, then fix the findings
 - [x] 🤖 5.5 Rewrite the README for v2
-- [ ] 👤 Run Lighthouse on the preview yourself (Chrome DevTools → Lighthouse), share anything that looks off
-- [ ] 👤 Merge the Phase 5 PR
+- [x] 👤 Run Lighthouse on the preview yourself (Chrome DevTools → Lighthouse), share anything that looks off
+- [x] 👤 Merge the Phase 5 PR
 
 ## Phase 6: Go live
 
-- [ ] 👤 Final full click-through of the v2 preview
+- [x] 👤 Final full click-through of the v2 preview
 - [ ] 👤 (Optional) Make the GitHub repo public for your portfolio
-- [ ] 👤 In the **existing** avatar-wiki Vercel project: Settings → Git → disconnect `avatar-wiki`, connect `avatar-wiki-v2` (Claude walks you through this live)
-- [ ] 👤 Check that https://avatar-wiki.vercel.app now serves v2
-- [ ] 👤 Delete the temporary Vercel project
+- [x] 👤 In the **existing** avatar-wiki Vercel project: Settings → Git → disconnect `avatar-wiki`, connect `avatar-wiki-v2` (Claude walks you through this live)
+- [x] 👤 Check that https://avatar-wiki.vercel.app now serves v2
+- [x] 👤 Delete the temporary Vercel project
 - [x] 🤖 6.1 Archive note in the old repo README pointing to v2 (PR: MadariBalint/avatar-wiki#1)
 - [ ] 👤 (Optional) Protect `main` on GitHub so changes land only through PRs
 
