@@ -18,6 +18,7 @@ export type CategoryItem = {
   hasPage: true;
   label: string;
   imageSrc: string | null;
+  imageFocus?: string;
 };
 
 function entriesFor(slug: CategorySlug): WikiEntry[] {
@@ -68,6 +69,7 @@ export function getCategoryItems(slug: CategorySlug): CategoryItem[] {
       hasPage: true as const,
       label: getEntryTitle(entry),
       imageSrc: getEntryImageSrc(entry),
+      imageFocus: "imageFocus" in entry ? entry.imageFocus : undefined,
     }));
 }
 

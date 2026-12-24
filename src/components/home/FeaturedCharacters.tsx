@@ -10,6 +10,7 @@ export default function FeaturedCharacters() {
     getEntriesByType("characters").map((c) => ({
       id: c.id,
       name: c.name,
+      imageFocus: c.imageFocus,
       articleType: c.articleType,
       hasPage: slugs.has(c.id),
     }))
@@ -25,6 +26,7 @@ export default function FeaturedCharacters() {
               id={character.id}
               label={character.name}
               imageSrc={`/images/characters/${character.id}-face.webp`}
+              imageFocus={character.imageFocus}
             />
           </li>
         ))}

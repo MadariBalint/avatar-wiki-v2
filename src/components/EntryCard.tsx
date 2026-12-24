@@ -1,16 +1,25 @@
 import Image from "next/image";
 import Link from "next/link";
 
-/** Picture and name. The picture is always shown whole, whatever its shape. */
+/**
+ * Picture and name. Character portraits are photos, so they fill the card (tall
+ * ones keep their top, where the face is; `imageFocus` in the data moves
+ * that). Everything else, such as cut-out
+ * animals, weapons and box art, is shown whole.
+ */
 export default function EntryCard({
   id,
   label,
   imageSrc,
+  imageFocus = "50% 20%",
 }: {
   id: string;
   label: string;
   imageSrc: string | null;
+  imageFocus?: string;
 }) {
+  const fills = imageSrc?.startsWith("/images/characters/");
+
   return (
     <Link
       href={`/${id}`}
@@ -23,7 +32,8 @@ export default function EntryCard({
             alt=""
             fill
             sizes="(min-width: 1024px) 220px, (min-width: 640px) 30vw, 45vw"
-            className="object-contain"
+            className={fills ? "object-cover" : "object-contain"}
+            style={{ objectPosition: fills ? imageFocus : undefined }}
           />
         )}
       </span>

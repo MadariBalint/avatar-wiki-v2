@@ -93,6 +93,14 @@ export const CharacterSchema = z.strictObject({
   ...BaseEntry,
   name: z.string().min(1),
   fullName: z.string().optional(),
+  /**
+   * Which part of the portrait stays in view when a card trims it, as
+   * "left% top%". Only needed when the face is off centre.
+   */
+  imageFocus: z
+    .string()
+    .regex(/^(100|\d{1,2})% (100|\d{1,2})%$/, 'Use a form like "50% 20%"')
+    .optional(),
   aliases: z
     .array(
       z.strictObject({ alias: z.string().min(1), note: z.string().optional() })

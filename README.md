@@ -22,7 +22,10 @@ There is no database. All content lives in the repo:
 - `content/data/*.json` holds the structured data for each entry (info box fields, images, relations), validated with Zod schemas in `src/lib/schemas.ts`.
 - `content/articles/<slug>.md` holds the article text in Markdown.
 - Articles link to each other with `[[Wiki Links]]`, resolved against the data at render time. Use `[[Target|label]]` to change the link text.
-- Images live in `public/images/<type>/`.
+- Images live in `public/images/<type>/`, as WebP files named after the entry's id (`<id>.webp`, `<id>-face.webp` for characters, `<id>-poster.webp` for franchise items). Any size or shape works:
+  - Character cards are filled by the portrait, trimming the edges if needed. If the face ends up off centre, add `"imageFocus": "50% 20%"` (left, top) to the character.
+  - All other pictures, and pictures on article pages, are shown whole.
+  - Franchise covers are centred in frames of equal height, so titles line up.
 
 Check content health (missing articles, broken references and so on):
 

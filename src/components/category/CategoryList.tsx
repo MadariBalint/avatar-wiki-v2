@@ -9,6 +9,7 @@ export type CategoryListItem = {
   id: string;
   label: string;
   imageSrc: string | null;
+  imageFocus?: string;
 };
 
 const letterId = (letter: string) =>

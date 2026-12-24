@@ -5,11 +5,14 @@ import CategoryList from "./CategoryList";
 
 /** One layout for all 10 categories. */
 export default function CategoryPage({ slug }: { slug: CategorySlug }) {
-  const items = getCategoryItems(slug).map(({ id, label, imageSrc }) => ({
-    id,
-    label,
-    imageSrc,
-  }));
+  const items = getCategoryItems(slug).map(
+    ({ id, label, imageSrc, imageFocus }) => ({
+      id,
+      label,
+      imageSrc,
+      imageFocus,
+    })
+  );
 
   return (
     <main className="page-x mx-auto max-w-6xl pt-5">
