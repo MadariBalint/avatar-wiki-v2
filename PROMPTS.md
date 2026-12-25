@@ -27,6 +27,14 @@ Rule of thumb: start with the cheaper model. Move up only if it gets stuck twice
 | 4 Home, categories, search | Sonnet 5.5, medium | none |
 | 5 Polish | Sonnet 5.5, medium | 5.5 README on Haiku 5.5, low |
 | 6 Go live | Haiku 5.5, low | none (it's mostly your clicks) |
+| 8 Visitor fixes | Sonnet, medium | none |
+| 9 Firebase foundation | Sonnet, medium | **9.2 and 9.3 on Opus, high** (the data design) |
+| 10 Login and admin frame | Sonnet, medium | **10.1 and 10.2 on Opus, high** (security) |
+| 11 Editor and publishing | Sonnet, medium | none |
+| 12 Pictures and crop editor | Sonnet, medium | **12.1 and 12.2 on Opus, high** (upload security) |
+| 13 Safety copies and go live | Haiku, low | **13.2 on Opus, high** (security check) |
+
+For phases 8 to 13, use the newest version of the named model.
 
 Tips that keep token use low:
 
@@ -230,6 +238,198 @@ In ~/Documents/avatar-wiki, on a new branch, add a note at the top of README.md 
 
 ---
 
-## Phase 7: Later, only if needed
+## Phase 7: Planning ✅
 
-**Model: Opus 5.5, high for the design prompt, Sonnet 5.5 for the rest.** The prompts get written once we know what you want (admin editor, uploads, accounts).
+Decided on 2026-12-25: login, articles and pictures all go in Firebase. Phases 8 to 13 build it.
+
+Rules for all of them:
+
+- The live site keeps running on the files in `content/` until phase 13.
+- The repo is public. Keys and the allowed account's address go only into Vercel's settings and `.env.local`, never into git.
+- Only one account can create, edit, upload or delete. Visitors never need an account.
+
+---
+
+## Phase 8: Visitor fixes
+
+**Model: Sonnet, medium effort**
+
+### Kick-off
+```
+Phase 8 of Avatar Wiki v2 (see CHECKLIST.md / PROMPTS.md). Create branch phase-8-visitor-fixes from main. Commit after each prompt. No Firebase in this phase. Check every change at phone and desktop width.
+```
+
+### 8.1 Back button and filters
+```
+Make the Back button return to the exact card the visitor came from, with the category filter still on. Make the filter match other names too, and add trait chips from the existing data, such as flying, herbivore or fruit. Commit.
+```
+
+### 8.2 Places page
+```
+Add a Places page for the location entries that have an article (18 at the time of writing). Link it from the menu and the home page, and use wide cards. Add it to the sitemap. Commit.
+```
+
+### 8.3 Search
+```
+Improve search: match nicknames and other names, ignore accents and apostrophes, forgive small typos, and show a small picture per result. Load the index only when someone opens search. Add vitest tests for "toruk makto", "awaatlu" and a typo. Commit.
+```
+
+### 8.4 Picture viewer
+```
+Make article pictures open full screen with zoom. Escape, the Close button and the browser's back button close it and return to the same spot. Keep focus inside while it is open. Commit.
+```
+
+### 8.5 404, tabs and franchise pages
+```
+Make the 404 page offer the closest matching articles, a search box and a home link. Remember the chosen films/books/comics/games tab in the URL so it can be shared, and give each of the four a full page. Commit.
+```
+
+### 8.6 Reading an article
+```
+Mark the current section in the contents list, add a copyable link to each heading, and end each article with related articles, previous and next in its category, and a footer. Add a "Skip to content" link. Keep the menu, All facts and Scroll to top as they are. Push and open PR "Phase 8: visitor fixes" assigned to me.
+```
+
+---
+
+## Phase 9: Firebase foundation
+
+**Model: Sonnet, medium effort. Switch to Opus, high for 9.2 and 9.3.**
+
+### Kick-off
+```
+Phase 9 of Avatar Wiki v2 (see CHECKLIST.md / PROMPTS.md). Create branch phase-9-firebase from main. Commit after each prompt. Previews only: the live site must keep reading files. Pictures stay in public/images.
+```
+
+### 9.1 Project walkthrough
+```
+Walk me step by step through creating two Firebase projects on the free Spark plan, one live and one for tests, with Firestore in a European region, and putting the keys into Vercel (test keys for Preview, live keys for Production). Recheck the region choice and current limits in the official docs first. Never ask me to paste a key into the chat. Wait for me to confirm each step.
+```
+
+### 9.2 Data design (Opus, high)
+```
+Design the Firestore collections drafts, live, history, pictures, redirects, people and site/index. Reuse the Zod schemas to validate every write. Exclude the article text from indexes. Write security rules that refuse all direct access, with tests in the Firebase emulator. Commit.
+```
+
+### 9.3 Two sources (Opus, high)
+```
+Keep src/lib/content.ts as the only door to the content and put two sources behind it, files and Firestore, chosen by one environment variable that defaults to files. Cache by tag, one per article plus one for the index. Let new articles appear without a build, and still return 404 for unknown addresses. CI must build from files with no keys. Commit.
+```
+
+### 9.4 Import and compare
+```
+Write a repeatable import script from content/ to Firestore, with a dry run and a refusal to touch the live project without an extra flag. Write a check that every page built from Firestore matches the page built from files. Push and open PR "Phase 9: Firebase foundation" assigned to me.
+```
+
+---
+
+## Phase 10: Login and admin frame
+
+**Model: Sonnet, medium effort. Switch to Opus, high for 10.1 and 10.2.**
+
+### Kick-off
+```
+Phase 10 of Avatar Wiki v2 (see CHECKLIST.md / PROMPTS.md). Create branch phase-10-admin from main. Commit after each prompt. The admin works on previews only for now.
+```
+
+### 10.1 Sign-in (Opus, high)
+```
+Add Google sign-in at /admin with Firebase Auth, using the popup. Create an HttpOnly, Secure session cookie of at most 14 days. Allow only the account named in an environment variable, and show anyone else "This account can't edit the wiki" with a way back. Keep /admin out of search engines. Commit.
+```
+
+### 10.2 Checks on every action (Opus, high)
+```
+Write one server helper that checks the session and the allowed account, and use it in every admin page, server action and route handler. Test it signed out, with a wrong account, and with an expired session. Commit.
+```
+
+### 10.3 Article list
+```
+Build the admin home: all articles with search, type and status, plus a list of missing articles taken from unresolved [[links]], sorted by how often each is mentioned. It must work well on a phone. Push and open PR "Phase 10: login and admin frame" assigned to me.
+```
+
+---
+
+## Phase 11: Editor and publishing
+
+**Model: Sonnet, medium effort**
+
+### Kick-off
+```
+Phase 11 of Avatar Wiki v2 (see CHECKLIST.md / PROMPTS.md). Create branch phase-11-editor from main. Commit after each prompt. Write to the test project only. Every action uses the check from 10.2.
+```
+
+### 11.1 Text editor
+```
+Build the article editor with Markdown text, [[link]] suggestions while typing, and a live preview that uses the site's own renderer. Tabs on a phone: Text, Facts, Picture. Commit.
+```
+
+### 11.2 Fact forms
+```
+Build a fact form for each article type from the Zod schemas, with clear messages next to the field. Commit.
+```
+
+### 11.3 Autosave
+```
+Save drafts automatically and show Saved or Not saved yet. Keep a copy on the device when offline or signed out. If the article changed on another device, show both versions instead of overwriting. Commit.
+```
+
+### 11.4 Publish, history and bin
+```
+Add pre-publish checks (only a missing title or an address already in use blocks), Publish that refreshes just the affected pages, version history with restore, redirects for renamed articles, and a bin for deleted ones. Push and open PR "Phase 11: editor and publishing" assigned to me.
+```
+
+---
+
+## Phase 12: Pictures and crop editor
+
+**Model: Sonnet, medium effort. Switch to Opus, high for 12.1 and 12.2.**
+
+### Kick-off
+```
+Phase 12 of Avatar Wiki v2 (see CHECKLIST.md / PROMPTS.md). Create branch phase-12-pictures from main. Commit after each prompt. Keep originals exactly as uploaded.
+```
+
+### 12.1 Storage walkthrough (Opus, high)
+```
+Walk me through turning on the Blaze plan for both projects, a budget alert at 1 euro, and a storage bucket in us-east1. Recheck current prices and free amounts first, and say clearly that an alert doesn't stop spending. I enter the card myself. Test whether a daily request cap can stop a sudden flood, and report what you find. Wait for me to confirm each step.
+```
+
+### 12.2 Uploads (Opus, high)
+```
+Let the server check who I am, then give the browser a short-lived upload link for one file, because Vercel functions accept 4.5 MB at most. Allow JPG, PNG and WebP up to 25 MB and 8192 pixels per side, enforced on the server side too. Show progress, and state the file's size when it is refused. Storage rules refuse all direct changes. Commit.
+```
+
+### 12.3 Library and article pictures
+```
+Build the picture library: description, credit, main colour, size, and which articles use each picture. Warn before deleting one in use. Allow several pictures with captions inside an article, with swipe in the full-screen viewer. Cards and articles get resized copies, at most 5 sizes per picture. Full screen loads the original. Commit.
+```
+
+### 12.4 Crop editor and move
+```
+Build the cover editor for every card type: fill or show whole picture, position and zoom, with live card previews. Carry over imageFocus. Animal, weapon and game cards start on "Show whole picture". Move the current pictures to the test project with a repeatable script. Push and open PR "Phase 12: pictures and crop editor" assigned to me.
+```
+
+---
+
+## Phase 13: Safety copies and go live
+
+**Model: Haiku, low effort. Switch to Opus, high for 13.2.**
+
+### Kick-off
+```
+Phase 13 of Avatar Wiki v2 (see CHECKLIST.md / PROMPTS.md). Create branch phase-13-go-live from main. Commit after each prompt. Don't switch the live site until I say yes.
+```
+
+### 13.1 Safety copies
+```
+Add a weekly GitHub Action that saves the published articles in today's file format on a separate branch, never drafts, because the repo is public. Add a "Download everything" button in the admin that includes drafts and pictures. Commit.
+```
+
+### 13.2 Security and accessibility check (Opus, high)
+```
+Review sign-in, every admin action, uploads, security rules and environment variables for ways around the single-account rule, and fix what you find. Then check the admin and public pages for accessibility. Report both in the PR description. Push and open PR "Phase 13: safety copies and go live" assigned to me.
+```
+
+### 13.3 Switch over
+```
+After the PR is merged and I say yes: run the import into the live project, compare every page, then walk me through changing the content setting in Vercel. Show me how to switch back first.
+```

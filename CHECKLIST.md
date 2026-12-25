@@ -82,10 +82,63 @@ Old site for reference: `~/Documents/avatar-wiki` · live at https://avatar-wiki
 
 - [x] 🤖 New layout for phones, tablets and computers, from the approved mockup
 - [ ] 👤 Check the Vercel preview on your phone and computer
-- [ ] 👤 Merge the redesign PR
+- [x] 👤 Merge the redesign PR
 
-## Phase 7: Later, only if needed
+## Phase 7: Planning ✅
 
-- [ ] 👤 Decide whether you want an admin editor, uploads or accounts. If not, stop here.
-- [ ] 👤 Create a free Supabase project
-- [ ] 🤖 7.x Supabase local dev via Docker (`supabase start`), schema, migration script and admin pages (prompts written when we get there)
+- [x] 👤 Decide what comes next: an admin editor, with login, articles and pictures in Firebase
+- [x] 🤖 Write the production plan
+- [x] 🤖 Add phases 8 to 13 to this file and PROMPTS.md
+
+## Phase 8: Visitor fixes
+
+- [ ] 🤖 8.1 Back button and filters
+- [ ] 🤖 8.2 Places page
+- [ ] 🤖 8.3 Search
+- [ ] 🤖 8.4 Picture viewer
+- [ ] 🤖 8.5 404, tabs and franchise pages
+- [ ] 🤖 8.6 Reading an article
+- [ ] 👤 Check the preview on your phone and computer
+- [ ] 👤 Merge the Phase 8 PR
+
+## Phase 9: Firebase foundation
+
+- [ ] 👤 9.1 Create the two free Firebase projects and add the keys to Vercel, with Claude's help. No card yet
+- [ ] 🤖 9.2 Data design
+- [ ] 🤖 9.3 Two sources
+- [ ] 🤖 9.4 Import and compare
+- [ ] 👤 Merge the Phase 9 PR
+
+## Phase 10: Login and admin frame
+
+- [ ] 🤖 10.1 Sign-in
+- [ ] 🤖 10.2 Checks on every action
+- [ ] 🤖 10.3 Article list
+- [ ] 👤 Sign in on the preview, then try a second account and see it refused
+- [ ] 👤 Turn on two-step verification for your Google account (recommended)
+- [ ] 👤 Merge the Phase 10 PR
+
+## Phase 11: Editor and publishing
+
+- [ ] 🤖 11.1 Text editor
+- [ ] 🤖 11.2 Fact forms
+- [ ] 🤖 11.3 Autosave
+- [ ] 🤖 11.4 Publish, history and bin
+- [ ] 👤 Write a real article on the preview from your phone
+- [ ] 👤 Merge the Phase 11 PR
+
+## Phase 12: Pictures and crop editor
+
+- [ ] 👤 12.1 Turn on Blaze with your card and set the €1 alert, with Claude's help
+- [ ] 🤖 12.2 Uploads
+- [ ] 🤖 12.3 Library and article pictures
+- [ ] 🤖 12.4 Crop editor and move
+- [ ] 👤 Crop the animal, weapon and game cards the way you want
+- [ ] 👤 Merge the Phase 12 PR
+
+## Phase 13: Safety copies and go live
+
+- [ ] 🤖 13.1 Safety copies
+- [ ] 🤖 13.2 Security and accessibility check
+- [ ] 👤 Merge the Phase 13 PR
+- [ ] 👤 13.3 Say yes to the switch, change the setting in Vercel and publish the first article
