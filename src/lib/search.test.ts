@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { getSearchIndex } from "./category-data";
-import { searchEntries } from "./search";
+import { searchEntries, suggestForPath } from "./search";
 
 const index = getSearchIndex();
 const first = (query: string) => searchEntries(index, query)[0]?.id;
@@ -26,5 +26,12 @@ describe("searchEntries on the real articles", () => {
   it("returns nothing for an empty or unknown query", () => {
     expect(searchEntries(index, "  ")).toEqual([]);
     expect(searchEntries(index, "zzzzzzzz")).toEqual([]);
+  });
+});
+
+describe("suggestForPath", () => {
+  it("offers the article a mistyped address was meant for", () => {
+    expect(suggestForPath(index, "/jake-suly")[0]?.id).toBe("jake-sully");
+    expect(suggestForPath(index, "/category/thanater")[0]?.id).toBe("thanator");
   });
 });

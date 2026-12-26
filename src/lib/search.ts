@@ -128,3 +128,26 @@ export function searchEntries(
     .slice(0, limit)
     .map(({ record, matched }) => ({ ...record, matched }));
 }
+
+/** Pages that resemble a mistyped address such as `/thanater` or `/jake-suly`. */
+export function suggestForPath(
+  records: readonly SearchRecord[],
+  pathname: string
+): SearchResult[] {
+  let last = pathname.split("/").filter(Boolean).pop() ?? "";
+  try {
+    last = decodeURIComponent(last);
+  } catch {
+    // A broken escape: search for it as written.
+  }
+  const words = normalizeText(last).split(" ");
+  // The whole name first, then each longer word of it.
+  const queries = [words.join(" "), ...words.filter((w) => w.length >= 3)];
+  const found = new Map<string, SearchResult>();
+  for (const query of queries) {
+    for (const result of searchEntries(records, query)) {
+      if (!found.has(result.id)) found.set(result.id, result);
+    }
+  }
+  return [...found.values()].slice(0, 5);
+}

@@ -1,6 +1,8 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
+
+import { useUrlParam } from "@/lib/useUrlParam";
 
 import { FRANCHISE_GROUPS } from "./franchise-groups";
 
@@ -15,7 +17,10 @@ export default function FranchiseTabs({
 }: {
   panels: Record<Group, ReactNode>;
 }) {
-  const [active, setActive] = useState<Group>("movies");
+  // The chosen tab lives in the address, so it is remembered and can be shared.
+  const [tab, setTab] = useUrlParam("tab");
+  const active: Group =
+    FRANCHISE_GROUPS.find((group) => group.type === tab)?.type ?? "movies";
 
   return (
     <>
@@ -31,7 +36,7 @@ export default function FranchiseTabs({
             role="tab"
             aria-selected={active === type}
             className="h-11 rounded-xl text-sm aria-selected:bg-white aria-selected:font-bold"
-            onClick={() => setActive(type)}
+            onClick={() => setTab(type === "movies" ? "" : type)}
           >
             {label}
           </button>
