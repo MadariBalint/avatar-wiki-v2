@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 
+import PictureViewer from "@/components/PictureViewer";
 import { getPublicImageSize } from "@/lib/image-size";
 
 import FactsPanel from "./FactsPanel";
@@ -27,15 +28,21 @@ export function InfoBox({
   return (
     <div className="contents lg:col-start-3 lg:row-span-3 lg:row-start-1 lg:flex lg:flex-col lg:gap-3 lg:self-start">
       {/* Never cropped: wide pictures fill the width, tall ones stop at 360px. */}
-      <Image
-        className="order-3 mx-auto h-auto max-h-90 w-auto max-w-full rounded-2xl lg:max-h-none lg:w-full"
+      <PictureViewer
         src={imageSrc}
         alt={imageAlt}
-        width={width}
-        height={height}
-        sizes="(min-width: 1024px) 320px, 100vw"
-        priority
-      />
+        className="order-3 mx-auto block max-w-full lg:w-full"
+      >
+        <Image
+          className="mx-auto h-auto max-h-90 w-auto max-w-full rounded-2xl lg:max-h-none lg:w-full"
+          src={imageSrc}
+          alt={imageAlt}
+          width={width}
+          height={height}
+          sizes="(min-width: 1024px) 320px, 100vw"
+          priority
+        />
+      </PictureViewer>
       <aside aria-label="Facts" className="order-5">
         <FactsPanel
           keyFacts={keyFacts

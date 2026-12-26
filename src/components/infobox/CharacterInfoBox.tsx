@@ -1,4 +1,4 @@
-import { getEntryImageSrc } from "@/lib/content";
+import { getEntryImageSrc, getEntryTitle } from "@/lib/content";
 import type { EntryOf } from "@/lib/schemas";
 
 import InfoBoxRow from "./InfoBoxRow";
@@ -27,7 +27,7 @@ export default function CharacterInfoBox({
   return (
     <InfoBox
       imageSrc={getEntryImageSrc(data)!}
-      imageAlt={`${data.id}-face`}
+      imageAlt={getEntryTitle(data)}
       keyFacts={[
         ["Full name", data.fullName],
         ["Status", data.status],
