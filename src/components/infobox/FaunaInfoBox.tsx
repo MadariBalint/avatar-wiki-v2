@@ -1,4 +1,4 @@
-import { getEntryImageSrc } from "@/lib/content";
+import { getEntryImageSrc, getEntryTitle } from "@/lib/content";
 import type { EntryOf } from "@/lib/schemas";
 
 import InfoBoxRow from "./InfoBoxRow";
@@ -16,7 +16,7 @@ export default function FaunaInfoBox({ data }: { data: EntryOf<"fauna"> }) {
   return (
     <InfoBox
       imageSrc={getEntryImageSrc(data)!}
-      imageAlt={data.id}
+      imageAlt={getEntryTitle(data)}
       keyFacts={[["Na'vi name", data.naviName]]}
     >
       <InfoSectionHeading first>Species Information</InfoSectionHeading>

@@ -5,10 +5,12 @@ import SectionHeading from "@/components/SectionHeading";
 import { CATEGORY_TILES, FILM_TILES } from "@/lib/nav";
 
 export default function Explore() {
-  // The featured characters follow below, so their tile is left to the menu.
+  // Characters and places have their own sections below.
   const tiles = [
     ...FILM_TILES,
-    ...CATEGORY_TILES.filter((t) => t.href !== "/category/characters"),
+    ...CATEGORY_TILES.filter(
+      (t) => t.href !== "/category/characters" && t.href !== "/category/places"
+    ),
   ];
 
   return (

@@ -15,6 +15,7 @@ import rdaLogo from "@/assets/icons/RDA-logo.webp";
 import vehicleLogo from "@/assets/icons/vehicle-logo.webp";
 
 import charactersPicture from "../../public/images/characters/neytiri-face.webp";
+import placesPicture from "../../public/images/locations/hallelujah.webp";
 
 export type NavTile = { href: string; label: string; icon: StaticImageData };
 
@@ -35,6 +36,7 @@ export const CATEGORY_TILES: NavTile[] = [
   { href: "/category/avatars", label: "Avatars", icon: avatarsLogo },
   { href: "/category/fauna", label: "Fauna", icon: faunaLogo },
   { href: "/category/flora", label: "Flora", icon: floraLogo },
+  { href: "/category/places", label: "Places", icon: placesPicture },
   { href: "/category/rda", label: "RDA", icon: rdaLogo },
   { href: "/category/vehicles", label: "Vehicles", icon: vehicleLogo },
   { href: "/category/weapons", label: "Weapons", icon: gunLogo },

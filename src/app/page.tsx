@@ -2,6 +2,7 @@ import About from "@/components/home/About";
 import Explore from "@/components/home/Explore";
 import FeaturedCharacters from "@/components/home/FeaturedCharacters";
 import Franchise from "@/components/home/Franchise";
+import Places from "@/components/home/Places";
 
 // Rebuild once a day so the featured characters change.
 export const revalidate = 86400;
@@ -17,6 +18,7 @@ export default function Home() {
       </p>
       <Explore />
       <FeaturedCharacters />
+      <Places />
       <Franchise />
       <About />
     </main>

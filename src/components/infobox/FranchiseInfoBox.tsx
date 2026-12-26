@@ -1,4 +1,4 @@
-import { getEntryImageSrc } from "@/lib/content";
+import { getEntryImageSrc, getEntryTitle } from "@/lib/content";
 import type { EntryOf } from "@/lib/schemas";
 
 import InfoBoxRow from "./InfoBoxRow";
@@ -34,7 +34,7 @@ export default function FranchiseInfoBox({
   return (
     <InfoBox
       imageSrc={getEntryImageSrc(data)!}
-      imageAlt={`${data.id}-poster`}
+      imageAlt={getEntryTitle(data)}
       keyFacts={[
         ["Director", data.director],
         ["Developer", data.developer],

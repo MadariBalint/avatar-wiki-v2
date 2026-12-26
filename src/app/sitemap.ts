@@ -11,6 +11,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/category/${name}`,
       priority: 0.8,
     })),
+    ...["movies", "comics", "books"].map((type) => ({
+      url: `${SITE_URL}/franchise/${type}`,
+      priority: 0.8,
+    })),
     ...getArticleSlugs().map((slug) => ({
       url: `${SITE_URL}/${slug}`,
       priority: 0.6,

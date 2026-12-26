@@ -1,4 +1,4 @@
-import { getEntryImageSrc } from "@/lib/content";
+import { getEntryImageSrc, getEntryTitle } from "@/lib/content";
 import type { EntryOf } from "@/lib/schemas";
 
 import InfoBoxRow from "./InfoBoxRow";
@@ -18,7 +18,7 @@ export default function RdaInfoBox({ data }: { data: EntryOf<"rda"> }) {
   return (
     <InfoBox
       imageSrc={getEntryImageSrc(data)!}
-      imageAlt={data.id}
+      imageAlt={getEntryTitle(data)}
       keyFacts={[
         ["Manufacturer", data.manufacturer],
         ["Model", data.model],

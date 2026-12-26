@@ -1,4 +1,4 @@
-import { getEntryImageSrc } from "@/lib/content";
+import { getEntryImageSrc, getEntryTitle } from "@/lib/content";
 import type { EntryOf } from "@/lib/schemas";
 
 import InfoBoxRow from "./InfoBoxRow";
@@ -13,7 +13,7 @@ export default function LocationInfoBox({
   return (
     <InfoBox
       imageSrc={getEntryImageSrc(data)!}
-      imageAlt={data.id}
+      imageAlt={getEntryTitle(data)}
       keyFacts={[]}
     >
       <InfoSectionHeading first>Location Information</InfoSectionHeading>

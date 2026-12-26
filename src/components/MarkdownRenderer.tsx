@@ -4,6 +4,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import Markdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 
+import HeadingLink from "@/components/HeadingLink";
 import { getWikiIndex } from "@/lib/content";
 import { slugifyHeading } from "@/lib/headings";
 import rehypeTableLabels from "@/lib/table-labels";
@@ -25,13 +26,11 @@ function heading(Tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6") {
     node: _node,
     ...props
   }: ComponentPropsWithoutRef<typeof Tag> & { node?: unknown }) {
+    const id = slugifyHeading(getNodeText(children));
     return (
-      <Tag
-        id={slugifyHeading(getNodeText(children))}
-        className="scroll-mt-[calc(var(--header-h)+3.5rem)] lg:scroll-mt-[calc(var(--header-h)+1rem)]"
-        {...props}
-      >
+      <Tag id={id} className="scroll-mt-14 lg:scroll-mt-4" {...props}>
         {children}
+        <HeadingLink id={id} />
       </Tag>
     );
   };

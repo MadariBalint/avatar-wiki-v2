@@ -9,16 +9,11 @@ import { useEffect, useState } from "react";
 import logo from "@/assets/logo.webp";
 import { MENU_LINKS } from "@/lib/categories";
 import { CATEGORY_TILES, FILM_TILES } from "@/lib/nav";
-import type { SearchRecord } from "@/lib/search";
 import useLockBodyScroll from "@/lib/useLockBodyScroll";
 
 import SearchBox from "./SearchBox";
 
-export default function Header({
-  searchIndex,
-}: {
-  searchIndex: SearchRecord[];
-}) {
+export default function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const close = () => setMenuOpen(false);
@@ -78,7 +73,7 @@ export default function Header({
 
       <div className="flex min-w-0 grow justify-end">
         <div className="flex w-full min-w-0 lg:max-w-80">
-          <SearchBox key={pathname} index={searchIndex} />
+          <SearchBox key={pathname} />
         </div>
       </div>
 
