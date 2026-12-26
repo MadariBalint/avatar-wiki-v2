@@ -1,4 +1,4 @@
-/** The 10 category pages under `/category/<slug>` (client-safe: no server-only imports). */
+/** The 11 category pages under `/category/<slug>` (client-safe: no server-only imports). */
 export const CATEGORY_SLUGS = [
   "characters",
   "navi",
@@ -10,6 +10,7 @@ export const CATEGORY_SLUGS = [
   "humans",
   "weapons",
   "vehicles",
+  "places",
 ] as const;
 
 export type CategorySlug = (typeof CATEGORY_SLUGS)[number];
@@ -38,6 +39,7 @@ export const CATEGORIES: Record<
     title: "Vehicles",
     heading: "Different vehicles used by the RDA",
   },
+  places: { title: "Places", heading: "Places of the Avatar universe" },
 };
 
 /** Links shown in the header on wide screens; the menu has every category. */
@@ -47,4 +49,5 @@ export const MENU_LINKS: { label: string; href: string }[] = [
   { label: "RDA", href: "/category/rda" },
   { label: "Flora", href: "/category/flora" },
   { label: "Fauna", href: "/category/fauna" },
+  { label: "Places", href: "/category/places" },
 ];

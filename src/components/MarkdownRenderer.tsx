@@ -28,7 +28,7 @@ function heading(Tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6") {
     return (
       <Tag
         id={slugifyHeading(getNodeText(children))}
-        className="scroll-mt-[calc(var(--header-h)+3.5rem)] lg:scroll-mt-[calc(var(--header-h)+1rem)]"
+        className="scroll-mt-14 lg:scroll-mt-4"
         {...props}
       >
         {children}

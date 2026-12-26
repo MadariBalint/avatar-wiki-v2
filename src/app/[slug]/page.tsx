@@ -23,6 +23,7 @@ const CATEGORY_OF_TYPE: Partial<
   fauna: "fauna",
   flora: "flora",
   rda: "rda",
+  locations: "places",
 };
 
 // Only known article slugs exist; anything else is a real 404.

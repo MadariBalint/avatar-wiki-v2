@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Header from "@/components/layout/Header";
-import ScrollToTop from "@/components/layout/ScrollToTop";
 import ScrollToTopButton from "@/components/layout/ScrollToTopButton";
 import MotionProvider from "@/components/MotionProvider";
 import { getSearchIndex } from "@/lib/category-data";
@@ -38,7 +37,6 @@ export default function RootLayout({
       <body className="min-h-dvh">
         <MotionProvider>
           <Header searchIndex={getSearchIndex()} />
-          <ScrollToTop />
           <ScrollToTopButton />
           {children}
         </MotionProvider>

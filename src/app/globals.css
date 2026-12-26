@@ -20,6 +20,8 @@ html {
   /* Stops iOS from enlarging text when the phone is turned sideways. */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* Anything scrolled into view clears the sticky header. */
+  scroll-padding-top: var(--header-h);
 }
 
 html,

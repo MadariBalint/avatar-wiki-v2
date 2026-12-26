@@ -11,29 +11,39 @@ export default function EntryCard({
   id,
   label,
   imageSrc,
-  imageFocus = "50% 20%",
+  imageFocus,
+  wide = false,
 }: {
   id: string;
   label: string;
   imageSrc: string | null;
   imageFocus?: string;
+  /** A landscape card that the picture fills, for places. */
+  wide?: boolean;
 }) {
-  const fills = imageSrc?.startsWith("/images/characters/");
+  const fills = wide || imageSrc?.startsWith("/images/characters/");
+  const focus = imageFocus ?? (wide ? "50% 50%" : "50% 20%");
 
   return (
     <Link
       href={`/${id}`}
       className="flex h-full flex-col overflow-hidden rounded-2xl bg-white text-center"
     >
-      <span className="relative block aspect-4/5 w-full">
+      <span
+        className={`relative block w-full ${wide ? "aspect-video" : "aspect-4/5"}`}
+      >
         {imageSrc && (
           <Image
             src={imageSrc}
             alt=""
             fill
-            sizes="(min-width: 1024px) 220px, (min-width: 640px) 30vw, 45vw"
+            sizes={
+              wide
+                ? "(min-width: 1024px) 370px, (min-width: 640px) 45vw, 92vw"
+                : "(min-width: 1024px) 220px, (min-width: 640px) 30vw, 45vw"
+            }
             className={fills ? "object-cover" : "object-contain"}
-            style={{ objectPosition: fills ? imageFocus : undefined }}
+            style={{ objectPosition: fills ? focus : undefined }}
           />
         )}
       </span>
