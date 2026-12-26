@@ -92,12 +92,12 @@ Old site for reference: `~/Documents/avatar-wiki` · live at https://avatar-wiki
 
 ## Phase 8: Visitor fixes
 
-- [ ] 🤖 8.1 Back button and filters
-- [ ] 🤖 8.2 Places page
-- [ ] 🤖 8.3 Search
-- [ ] 🤖 8.4 Picture viewer
-- [ ] 🤖 8.5 404, tabs and franchise pages
-- [ ] 🤖 8.6 Reading an article
+- [x] 🤖 8.1 Back button and filters
+- [x] 🤖 8.2 Places page
+- [x] 🤖 8.3 Search
+- [x] 🤖 8.4 Picture viewer
+- [x] 🤖 8.5 404, tabs and franchise pages
+- [x] 🤖 8.6 Reading an article
 - [ ] 👤 Check the preview on your phone and computer
 - [ ] 👤 Merge the Phase 8 PR
 
