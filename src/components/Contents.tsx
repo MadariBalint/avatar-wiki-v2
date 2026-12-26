@@ -1,15 +1,52 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import type { Heading } from "@/lib/headings";
 
+/** The id of the section being read: the last heading above the upper screen. */
+function useCurrentSection(headings: Heading[]) {
+  const [current, setCurrent] = useState<string>();
+
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const { scrollHeight } = document.documentElement;
+      const atEnd = window.innerHeight + window.scrollY >= scrollHeight - 2;
+      let found: string | undefined;
+      for (const { id } of headings) {
+        const top = document.getElementById(id)?.getBoundingClientRect().top;
+        // At the very end, the last visible heading counts.
+        const line = atEnd ? window.innerHeight : 160;
+        if (top !== undefined && top <= line) found = id;
+      }
+      setCurrent(found);
+    };
+    const schedule = () => {
+      frame ||= window.requestAnimationFrame(update);
+    };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [headings]);
+
+  return current;
+}
+
 function Links({
   headings,
+  current,
   onPick,
 }: {
   headings: Heading[];
+  current?: string;
   onPick?: () => void;
 }) {
   const top = Math.min(...headings.map((h) => h.level));
@@ -20,7 +57,8 @@ function Links({
           <a
             href={`#${h.id}`}
             onClick={onPick}
-            className="flex min-h-10 items-center py-1 text-sm leading-snug text-sky-800 hover:underline"
+            aria-current={h.id === current ? "location" : undefined}
+            className="flex min-h-10 items-center rounded-lg py-1 text-sm leading-snug text-sky-800 hover:underline aria-[current=location]:bg-sky-200 aria-[current=location]:font-bold"
             style={{ paddingLeft: `${(h.level - top) * 0.75}rem` }}
           >
             {h.text}
@@ -34,6 +72,7 @@ function Links({
 /** A bar that stays under the header on phones, a sidebar on wide screens. */
 export default function Contents({ headings }: { headings: Heading[] }) {
   const details = useRef<HTMLDetailsElement>(null);
+  const current = useCurrentSection(headings);
 
   return (
     <nav
@@ -52,13 +91,14 @@ export default function Contents({ headings }: { headings: Heading[] }) {
         <div className="max-h-[50dvh] overflow-y-auto overscroll-contain pb-2">
           <Links
             headings={headings}
+            current={current}
             onPick={() => details.current?.removeAttribute("open")}
           />
         </div>
       </details>
       <div className="hidden lg:block">
         <p className="mb-1 text-sm font-bold">Contents</p>
-        <Links headings={headings} />
+        <Links headings={headings} current={current} />
       </div>
     </nav>
   );

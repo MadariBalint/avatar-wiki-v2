@@ -78,7 +78,11 @@ export default function CategoryList({
         className="h-11 w-full appearance-none rounded-xl border-2 border-sky-600/40 bg-white px-3 text-base outline-none focus:border-sky-600 md:max-w-xs"
       />
       {chips.length > 1 && (
-        <div role="group" aria-label="Show only" className="mt-2 flex flex-wrap gap-1">
+        <div
+          role="group"
+          aria-label="Show only"
+          className="mt-2 flex flex-wrap gap-1"
+        >
           {chips.map((trait) => (
             <button
               key={trait}

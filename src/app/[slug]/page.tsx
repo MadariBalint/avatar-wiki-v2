@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import ArticleEnd from "@/components/ArticleEnd";
 import Contents from "@/components/Contents";
 import InfoBoxForEntry from "@/components/infobox/InfoBoxForEntry";
 import MarkdownRenderer from "@/components/MarkdownRenderer";
@@ -73,7 +74,7 @@ export default async function ArticlePage({ params }: Props) {
 
   return (
     /* One column on phones and tablets; contents, text and facts on wide screens. */
-    <main className="page-x mx-auto flex max-w-2xl flex-col gap-3 lg:grid lg:max-w-7xl lg:grid-cols-[13rem_minmax(0,1fr)_20rem] lg:grid-rows-[auto_auto_1fr] lg:gap-x-8 lg:pt-4">
+    <main className="page-x mx-auto flex max-w-2xl flex-col gap-3 lg:grid lg:max-w-7xl lg:grid-cols-[13rem_minmax(0,1fr)_20rem] lg:grid-rows-[auto_auto_1fr_auto] lg:gap-x-8 lg:pt-4">
       {headings.length > 0 && <Contents headings={headings} />}
       <div className="order-2 pt-3 lg:col-start-2 lg:row-start-1 lg:pt-0">
         {category && (
@@ -97,6 +98,7 @@ export default async function ArticlePage({ params }: Props) {
       <div className="order-6 min-w-0 lg:col-start-2 lg:row-start-3">
         <MarkdownRenderer content={rest} />
       </div>
+      <ArticleEnd id={entry.id} />
     </main>
   );
 }

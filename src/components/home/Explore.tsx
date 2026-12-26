@@ -9,8 +9,7 @@ export default function Explore() {
   const tiles = [
     ...FILM_TILES,
     ...CATEGORY_TILES.filter(
-      (t) =>
-        t.href !== "/category/characters" && t.href !== "/category/places"
+      (t) => t.href !== "/category/characters" && t.href !== "/category/places"
     ),
   ];
 

@@ -13,7 +13,9 @@ export default function Template({ children }: { children: ReactNode }) {
 
   return (
     <motion.div
-      className="min-h-dvh pb-16"
+      id="content"
+      tabIndex={-1}
+      className="min-h-dvh pb-16 outline-none"
       initial={motionState.navigated ? { opacity: 0 } : false}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.3 }}
