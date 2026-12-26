@@ -4,14 +4,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useMemo, useState, type KeyboardEvent } from "react";
 
+import SearchResultPicture from "@/components/SearchResultPicture";
 import { searchEntries, type SearchRecord } from "@/lib/search";
-
-type Props = {
-  index: readonly SearchRecord[];
-};
+import { useSearchIndex } from "@/lib/useSearchIndex";
 
 /** Autocomplete search. Arrow keys move, Enter opens, Escape closes. */
-export default function SearchBox({ index }: Props) {
+export default function SearchBox() {
   const router = useRouter();
   const listId = useId();
   const [query, setQuery] = useState("");
@@ -19,7 +17,12 @@ export default function SearchBox({ index }: Props) {
   const [active, setActive] = useState(-1);
   const [dismissed, setDismissed] = useState(false);
 
-  const results = useMemo(() => searchEntries(index, query), [index, query]);
+  // Nothing is downloaded until someone opens search.
+  const { index, failed } = useSearchIndex(focused || query !== "");
+  const results = useMemo(
+    () => searchEntries(index ?? [], query),
+    [index, query]
+  );
   const open = query.trim().length > 0 && !dismissed;
 
   function finish() {
@@ -102,14 +105,26 @@ export default function SearchBox({ index }: Props) {
                 href={`/${result.id}`}
                 onClick={finish}
                 onMouseEnter={() => setActive(i)}
-                className={`flex min-h-11 flex-col justify-center rounded px-2 py-1 ${i === active ? "bg-sky-600/20" : ""}`}
+                className={`flex min-h-13 items-center gap-2 rounded px-2 py-1 ${i === active ? "bg-sky-600/20" : ""}`}
               >
-                <span>{result.label}</span>
-                <small className="text-sky-900/70">{result.type}</small>
+                <SearchResultPicture src={result.image} />
+                <span className="min-w-0">
+                  <span className="block leading-snug">{result.label}</span>
+                  <small className="block text-sky-900/70">
+                    {result.type === "locations" ? "place" : result.type}
+                    {result.matched && `, ${result.matched}`}
+                  </small>
+                </span>
               </Link>
             ))
           ) : (
-            <div className="px-2 py-3">No results found</div>
+            <div className="px-2 py-3">
+              {index
+                ? "No results found"
+                : failed
+                  ? "Search couldn't load. Check your connection."
+                  : "Loading..."}
+            </div>
           )}
         </div>
       )}

@@ -106,9 +106,12 @@ export function getSearchIndex(): SearchRecord[] {
     .filter((entry) => slugs.has(entry.id))
     .map((entry) => {
       const label = getEntryTitle(entry);
-      const alt = ["title", "name", "naviName", "humanName"]
-        .map((key) => (entry as unknown as Record<string, unknown>)[key])
-        .filter((v): v is string => typeof v === "string" && v !== label);
-      return { id: entry.id, label, type: entry.articleType, alt };
+      return {
+        id: entry.id,
+        label,
+        type: entry.articleType,
+        ...getOtherNames(entry, label),
+        image: getEntryImageSrc(entry),
+      };
     });
 }

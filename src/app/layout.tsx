@@ -3,7 +3,6 @@ import localFont from "next/font/local";
 import Header from "@/components/layout/Header";
 import ScrollToTopButton from "@/components/layout/ScrollToTopButton";
 import MotionProvider from "@/components/MotionProvider";
-import { getSearchIndex } from "@/lib/category-data";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -36,7 +35,7 @@ export default function RootLayout({
     <html lang="en" className={papyrus.variable}>
       <body className="min-h-dvh">
         <MotionProvider>
-          <Header searchIndex={getSearchIndex()} />
+          <Header />
           <ScrollToTopButton />
           {children}
         </MotionProvider>
